@@ -87,5 +87,12 @@ select lives_ok(
   'service_role inserts reports'
 );
 
+select ok(has_table_privilege('service_role', 'public.groups', 'select'), 'service_role is explicitly granted select on groups');
+select ok(
+  has_table_privilege('service_role', 'public.reports', 'insert')
+    and has_table_privilege('service_role', 'public.submissions', 'insert'),
+  'service_role is explicitly granted insert on reports and submissions'
+);
+
 select * from finish();
 rollback;
