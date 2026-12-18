@@ -47,6 +47,7 @@ export default defineConfig({
       "src/**/*.test.{ts,tsx}",
       "workers/*/src/**/*.test.ts",
       "supabase/functions/**/*.test.ts",
+      "scripts/**/*.test.mjs",
     ],
     css: false,
     env: {

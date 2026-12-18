@@ -147,7 +147,7 @@ Pull requests are welcome. Before diving in, take a look at [CONTRIBUTING.md](CO
 
 <h2 id="deployment">☁️ Deployment</h2>
 
-Pull requests into `main` run format, type check, unit tests, database tests and the build. Every push to `main` repeats the verification and, if it passes, applies the migrations, deploys the Edge Functions and the keep-alive Worker, and publishes the frontend as static assets on GitHub Pages. Deploys only ever happen through the GitHub Actions workflow.
+Pull requests into `main` run format, type check, unit tests, database tests and the build. Every push to `main` repeats the verification and, if it passes, applies the migrations and deploys the Edge Functions and the keep-alive Worker when the backend changed, and publishes the frontend as static assets on GitHub Pages when the frontend changed. Changes that touch neither, such as documentation, skip the pipeline. Deploys only ever happen through the GitHub Actions workflow.
 
 The workflow expects these in the repository settings:
 
