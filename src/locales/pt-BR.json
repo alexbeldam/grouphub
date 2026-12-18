@@ -63,7 +63,8 @@
   "status": {
     "active": "Ativo",
     "full": "Lotado",
-    "link_broken": "Link quebrado"
+    "link_broken": "Link quebrado",
+    "soft_deleted": "Removido"
   },
   "chip": {
     "new": "Novo",
@@ -116,6 +117,61 @@
       "reports": "Problemas",
       "groups": "Grupos",
       "categories": "Categorias"
+    },
+    "groups": {
+      "new": "Novo grupo ou canal",
+      "filters": {
+        "all": "Todos",
+        "active": "Ativos",
+        "full": "Lotados",
+        "link_broken": "Link quebrado",
+        "soft_deleted": "Removidos",
+        "group": "Grupos",
+        "channel": "Canais",
+        "official": "Nossos",
+        "status": "Status",
+        "kind": "Tipo"
+      },
+      "count": "{{count}} grupos e canais",
+      "export": {
+        "button": "Exportar grupos",
+        "exporting": "Exportando…",
+        "retry": "Tentar de novo",
+        "success": "Arquivo {{fileName}} baixado.",
+        "failure": "Não foi possível exportar. Tente de novo."
+      },
+      "empty": {
+        "title": "Nenhum grupo encontrado",
+        "body": "Tente outros termos ou limpe os filtros.",
+        "reset": "Limpar filtros"
+      },
+      "loadError": {
+        "title": "Não foi possível carregar os grupos",
+        "body": "Verifique sua conexão e tente de novo.",
+        "retry": "Tentar de novo"
+      },
+      "editor": {
+        "titleCreate": "Novo grupo ou canal",
+        "titleEdit_group": "Editar grupo",
+        "titleEdit_channel": "Editar canal",
+        "kindLocked": "O tipo não pode ser alterado.",
+        "openLink": "Abrir link",
+        "inviteHint": "Cole o link completo ou só o código. Só o código é guardado.",
+        "official": "Nosso",
+        "officialHint": "Criado e moderado pela equipe",
+        "status": "Status",
+        "channelNotFull": "Canais não têm a opção Lotado.",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "create": "Criar",
+        "saved": "Grupo salvo."
+      },
+      "confirm": {
+        "title": "Remover este grupo da lista pública?",
+        "body": "Você poderá reativá-lo depois.",
+        "cancel": "Cancelar",
+        "confirm": "Remover"
+      }
     }
   },
   "search": {

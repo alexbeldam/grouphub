@@ -1,6 +1,6 @@
-import { CircleAlert, CircleCheck, Link2Off, type LucideIcon } from "lucide-react";
+import { CircleAlert, CircleCheck, Link2Off, Trash2, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { GroupStatus } from "@/types/domain";
+import type { AdminGroupStatus } from "@/types/domain";
 import { cn } from "@/utils/cn";
 
 interface StatusPresentation {
@@ -8,7 +8,7 @@ interface StatusPresentation {
   className: string;
 }
 
-const STATUS_PRESENTATION: Record<GroupStatus, StatusPresentation> = {
+const STATUS_PRESENTATION: Record<AdminGroupStatus, StatusPresentation> = {
   active: {
     icon: CircleCheck,
     className: "border-status-success/35 bg-status-success/14 text-status-success",
@@ -21,10 +21,14 @@ const STATUS_PRESENTATION: Record<GroupStatus, StatusPresentation> = {
     icon: Link2Off,
     className: "border-dashed border-status-danger/35 bg-status-danger/14 text-status-danger",
   },
+  soft_deleted: {
+    icon: Trash2,
+    className: "border-dashed border-border-strong bg-muted text-muted-foreground",
+  },
 };
 
 interface StatusBadgeProps {
-  status: GroupStatus;
+  status: AdminGroupStatus;
   className?: string;
 }
 
