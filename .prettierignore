@@ -8,3 +8,4 @@ supabase/config.jsonc
 *.txt
 .*/
 !.github/
+src/types/database.ts
