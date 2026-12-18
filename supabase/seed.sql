@@ -5,9 +5,11 @@ values
   ('Moradia'),
   ('Estágios, freelances e serviços'),
   ('Estudos e provas'),
-  ('Notícias e canais'),
+  ('Notícias e avisos'),
   ('Caronas e transporte'),
   ('Doações e comunidade'),
   ('Intercâmbio de idiomas'),
   ('Pets'),
-  ('Diversão e lazer');
+  ('Vida universitária'),
+  ('Lazer e eventos')
+on conflict do nothing;

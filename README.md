@@ -103,6 +103,7 @@ Fill `VITE_SUPABASE_ANON_KEY` in `.env` with the anon key printed by `pnpm exec 
 | `pnpm typecheck`       | `tsc --noEmit` for the app and the Worker                                 |
 | `pnpm test`            | Vitest (client, Edge Functions and Worker tests)                          |
 | `pnpm db:test`         | pgTAP through `supabase test db` (needs Docker and a running local stack) |
+| `pnpm db:seed:check`   | Reruns the seed and fails if it changes the categories (same needs)       |
 | `pnpm types:gen`       | Regenerate `src/types/database.ts` from the local database                |
 | `pnpm types:check`     | Fail if `src/types/database.ts` is out of sync with the migrations        |
 | `pnpm db:seed:dev`     | Load mock listings into the local database (development only)             |

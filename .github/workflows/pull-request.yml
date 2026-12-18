@@ -1,0 +1,132 @@
+name: "Pipeline | Automated Testing & Quality Gate"
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - ready_for_review
+      - edited
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-analysis-and-testing:
+    name: Format, Type Check, & Test Execution
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: http://127.0.0.1:54321
+      VITE_SUPABASE_ANON_KEY: test-anon-key
+      VITE_TURNSTILE_SITE_KEY: 1x00000000000000000000AA
+      VITE_CONTACT_EMAIL: contact@example.test
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v7
+
+      - name: Compute Quality Gate Fingerprint
+        id: gate-hash
+        run: |
+          set -o pipefail
+          HASH=$(find src/ public/ supabase/ scripts/ workers/keepalive/ index.html package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json vite.config.ts components.json .prettierrc.json .prettierignore -type f -not -path '*/node_modules/*' -not -path 'supabase/.temp/*' -print0 | sort -z | xargs -0 sha256sum | sha256sum | awk '{print $1}')
+          echo "cache-key=quality-gate-$HASH" >> $GITHUB_OUTPUT
+
+      - name: Verify Quality Gate Cache State
+        id: cache-check
+        uses: actions/cache@v6
+        with:
+          path: .quality-gate-passed
+          key: ${{ steps.gate-hash.outputs.cache-key }}
+
+      - name: Output Cached Quality Gate Results
+        if: steps.cache-check.outputs.cache-hit == 'true'
+        run: |
+          echo "No changes detected in code, tests, or dependencies -- quality gate verification bypassed via cache hit." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install pnpm Package Manager
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        uses: pnpm/action-setup@v6
+
+      - name: Install Node.js Runtime
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install Dependencies
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Start Local Supabase Stack
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        run: pnpm exec supabase start --exclude gotrue,realtime,storage-api,imgproxy,mailpit,studio,logflare,vector,supavisor
+
+      - name: Verify Database Types Are In Sync
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        run: |
+          if ! pnpm types:check; then
+            echo "### Database types are out of sync" >> "$GITHUB_STEP_SUMMARY"
+            echo "Run \`pnpm types:gen\` with the local stack running and commit \`src/types/database.ts\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "Database types match the migrations." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Execute Quality Verification Gates
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        run: |
+          set -o pipefail
+          {
+            echo "::group::Format"
+            pnpm format:check
+            echo "::endgroup::"
+            echo "::group::Type Check"
+            pnpm typecheck
+            echo "::endgroup::"
+            echo "::group::Unit Tests"
+            pnpm test
+            echo "::endgroup::"
+            echo "::group::Seed Idempotency"
+            pnpm db:seed:check
+            echo "::endgroup::"
+            echo "::group::Database Tests"
+            pnpm db:test
+            echo "::endgroup::"
+            echo "::group::Build"
+            pnpm build
+            echo "::endgroup::"
+          } 2>&1 | tee quality-ci.log
+
+      - name: Report Quality Gate Outcome
+        if: steps.cache-check.outputs.cache-hit != 'true' && always()
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then
+            echo "Quality gate passed: format, type check, unit tests, seed idempotency, database tests and build." >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f quality-ci.log ]; then
+            {
+              echo "Quality gate failed."
+              echo ""
+              echo "<details><summary>Error output</summary>"
+              echo ""
+              echo '```'
+              tail -n 80 quality-ci.log
+              echo '```'
+              echo ""
+              echo "</details>"
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Quality gate failed before producing output, see the job log above." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Commit Quality Gate Cache Marker
+        if: steps.cache-check.outputs.cache-hit != 'true'
+        run: date +%s > .quality-gate-passed

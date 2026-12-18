@@ -141,7 +141,7 @@ The browser is untrusted, and each concern has exactly one home:
 
 ## Local Dev Data
 
-The local stack is seeded with categories only (`supabase/seed.sql`). To exercise listing, submission and report flows by hand, create groups through `/admin` or run `pnpm db:seed:dev`, which loads mock listings from `supabase/dev/mock-groups.sql` into the local database. Never put groups in the production seed, and never commit real admin credentials.
+The local stack is seeded with categories only (`supabase/seed.sql`). To exercise listing, submission and report flows by hand, create groups through `/admin` or run `pnpm db:seed:dev`, which loads mock listings from `supabase/dev/mock-groups.sql` into the local database. Never commit groups, invite codes or real admin credentials.
 
 ## Git and Pull Requests
 

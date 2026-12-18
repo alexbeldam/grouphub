@@ -21,9 +21,9 @@ from (
     ('group', 'Estudos e provas', 'Cálculo 1 Turma Aberta', 'Dúvidas, listas e grupos de estudo para Cálculo 1.', 'active', false, 7),
     ('group', 'Estudos e provas', 'Provas Antigas e Resumos', 'Compartilhamento de provas antigas e resumos por disciplina.', 'full', false, 120),
     ('group', 'Estudos e provas', 'Grupo de Estudos Direito Civil', 'Discussão de casos e preparação para as provas de Direito Civil.', 'active', false, 14),
-    ('channel', 'Notícias e canais', 'Avisos da Reitoria', 'Comunicados oficiais, calendário acadêmico e recados importantes.', 'active', true, 4),
-    ('channel', 'Notícias e canais', 'Notícias do Campus', 'Resumo semanal de eventos, editais e novidades da universidade.', 'active', false, 30),
-    ('channel', 'Notícias e canais', 'Editais e Bolsas', 'Divulgação de editais de bolsas, monitoria e iniciação científica.', 'link_broken', false, 75),
+    ('channel', 'Notícias e avisos', 'Avisos da Reitoria', 'Comunicados oficiais, calendário acadêmico e recados importantes.', 'active', true, 4),
+    ('channel', 'Notícias e avisos', 'Notícias do Campus', 'Resumo semanal de eventos, editais e novidades da universidade.', 'active', false, 30),
+    ('channel', 'Notícias e avisos', 'Editais e Bolsas', 'Divulgação de editais de bolsas, monitoria e iniciação científica.', 'link_broken', false, 75),
     ('group', 'Caronas e transporte', 'Caronas para o Campus', 'Ofereça ou peça carona nos trajetos para a universidade.', 'active', false, 0),
     ('group', 'Caronas e transporte', 'Caronas Fim de Semana', 'Viagens de ida e volta para a cidade natal nos fins de semana.', 'active', false, 10),
     ('group', 'Doações e comunidade', 'Doações Universitárias', 'Doe e receba móveis, roupas, alimentos e materiais de estudo.', 'active', false, 18),
@@ -32,9 +32,9 @@ from (
     ('group', 'Intercâmbio de idiomas', 'Espanhol na Prática', 'Conversação em espanhol entre estudantes de todos os níveis.', 'soft_deleted', false, 200),
     ('group', 'Pets', 'Pets do Campus', 'Fotos, adoção e cuidados com os animais que vivem no campus.', 'active', false, 9),
     ('group', 'Pets', 'Adoção Responsável', 'Divulgação de animais para adoção e lares temporários.', 'active', false, 35),
-    ('group', 'Diversão e lazer', 'Rolê Universitário', 'Festas, bares, cinema e programação de fim de semana.', 'active', false, 2),
-    ('channel', 'Diversão e lazer', 'Agenda Cultural da Cidade', 'Shows, peças, exposições e eventos gratuitos para estudantes.', 'active', false, 12),
-    ('group', 'Diversão e lazer', 'Jogos e Esports', 'Montagem de times e campeonatos entre estudantes.', 'active', false, 25)
+    ('group', 'Lazer e eventos', 'Rolê Universitário', 'Festas, bares, cinema e programação de fim de semana.', 'active', false, 2),
+    ('channel', 'Lazer e eventos', 'Agenda Cultural da Cidade', 'Shows, peças, exposições e eventos gratuitos para estudantes.', 'active', false, 12),
+    ('group', 'Lazer e eventos', 'Jogos e Esports', 'Montagem de times e campeonatos entre estudantes.', 'active', false, 25)
 ) as mock(kind, category_name, name, description, status, is_official, days_ago)
 join public.categories category on category.name = mock.category_name
 on conflict (invite_code) do nothing;
