@@ -157,7 +157,15 @@ jobs:
 
       - name: Apply Database Migrations
         run: |
-          pnpm exec supabase db push --remote --include-seed --yes
+          set -o pipefail
+          pooler_file=supabase/.temp/pooler-url
+          if [ ! -s "$pooler_file" ]; then
+            echo "The link step did not record the IPv4 pooler address, and GitHub runners cannot reach the direct database host over IPv6." >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          pooler=$(cat "$pooler_file")
+          password=$(node -p 'encodeURIComponent(process.env.SUPABASE_DB_PASSWORD)')
+          pnpm exec supabase db push --remote="${pooler%%@*}:${password}@${pooler#*@}" --include-seed --yes
           echo "Migrations applied to \`$SUPABASE_PROJECT_REF\`." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Deploy Edge Functions
