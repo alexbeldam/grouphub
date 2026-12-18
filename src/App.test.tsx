@@ -1,5 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { act, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter, useNavigate } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "@/App";
 import { GroupsDataProvider } from "@/components/features/GroupsDataProvider/GroupsDataProvider";
@@ -42,10 +43,48 @@ describe("App routing", () => {
     );
   });
 
-  it("renders the admin placeholder with a link back", () => {
+  it("serves the admin login at /admin without a session", async () => {
     renderAt("/admin");
 
-    expect(screen.getByText("Painel administrativo em breve.")).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Entrar no painel" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Voltar ao diretório" })).toHaveAttribute("href", "/");
+  });
+
+  it("closes an open suggest dialog when the route changes", async () => {
+    const user = userEvent.setup();
+    let navigateTo: (path: string) => void = () => undefined;
+    function NavigationProbe() {
+      navigateTo = useNavigate();
+      return null;
+    }
+    render(
+      <GroupsDataProvider>
+        <MemoryRouter initialEntries={["/"]}>
+          <NavigationProbe />
+          <App />
+        </MemoryRouter>
+      </GroupsDataProvider>,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Sugerir grupo" }));
+    expect(await screen.findByRole("dialog")).toBeInTheDocument();
+
+    act(() => navigateTo("/admin"));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+  });
+
+  it("does not load the admin code for the public route", async () => {
+    const adminLoaded = vi.fn();
+    vi.doMock("@/pages/Admin/Admin", () => {
+      adminLoaded();
+      return { Admin: () => null };
+    });
+
+    renderAt("/");
+    await screen.findByRole("heading", { name: "GroupHub" });
+
+    expect(adminLoaded).not.toHaveBeenCalled();
+    vi.doUnmock("@/pages/Admin/Admin");
   });
 });

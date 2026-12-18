@@ -1,6 +1,5 @@
 {
   "app": {
-    "name": "GroupHub",
     "nameStart": "Group",
     "nameAccent": "Hub"
   },
@@ -91,8 +90,33 @@
     "channel": "Transmissão de mão única do WhatsApp. Você segue para receber novidades e não tem limite de membros."
   },
   "admin": {
-    "placeholder": "Painel administrativo em breve.",
-    "backToDirectory": "Voltar ao diretório"
+    "backToDirectory": "Voltar ao diretório",
+    "suffix": "Admin",
+    "checkingSession": "Verificando sua sessão…",
+    "login": {
+      "title": "Entrar no painel",
+      "email": "E-mail",
+      "password": "Senha",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha",
+      "submit": "Entrar",
+      "submitting": "Entrando…",
+      "failed": "E-mail ou senha incorretos.",
+      "sessionExpired": "Sua sessão expirou. Entre de novo."
+    },
+    "shell": {
+      "openDirectory": "Abrir o diretório público",
+      "signOut": "Sair",
+      "navigation": "Seções do painel",
+      "refreshing": "Atualizando",
+      "tabWithCount": "{{label}}, {{count}} pendentes"
+    },
+    "tabs": {
+      "submissions": "Submissões",
+      "reports": "Problemas",
+      "groups": "Grupos",
+      "categories": "Categorias"
+    }
   },
   "search": {
     "label": "Buscar grupos e canais",

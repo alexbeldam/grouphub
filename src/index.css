@@ -149,6 +149,19 @@
   animation: shimmer 1.4s linear infinite;
 }
 
+@keyframes admin-refresh {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@utility animate-admin-refresh {
+  animation: admin-refresh 1.1s ease-in-out infinite;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
