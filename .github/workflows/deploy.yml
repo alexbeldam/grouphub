@@ -168,7 +168,7 @@ jobs:
             echo "No Edge Functions to deploy." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          pnpm exec supabase functions deploy --project-ref "$SUPABASE_PROJECT_REF"
+          pnpm exec supabase functions deploy --remote="$SUPABASE_PROJECT_REF" --yes
           echo "Edge Functions deployed:" >> "$GITHUB_STEP_SUMMARY"
           for dir in $functions; do echo "- \`$(basename "$dir")\`" >> "$GITHUB_STEP_SUMMARY"; done
 
