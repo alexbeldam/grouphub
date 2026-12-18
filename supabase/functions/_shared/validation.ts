@@ -1,4 +1,4 @@
-import { ApiError } from "./error-codes.ts";
+import { ApiError, type ErrorCode } from "./error-codes.ts";
 
 export interface TextBounds {
   min: number;
@@ -14,6 +14,7 @@ export const PITCH_BOUNDS: TextBounds = { min: 20, max: 300 };
 export const DETAILS_BOUNDS: TextBounds = { min: 10, max: 300 };
 
 const E164_PATTERN = /^\+[1-9][0-9]{7,14}$/;
+const BRAZIL_EIGHT_DIGIT_NUMBER = /^\+55[0-9]{2}([2-9])[0-9]{7}$/;
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function isWithin(value: string, bounds: TextBounds): boolean {
@@ -47,6 +48,17 @@ export function isE164(value: unknown): value is string {
   return typeof value === "string" && E164_PATTERN.test(value);
 }
 
+export type BrazilianNumberIssue = "landline" | "missingNinth";
+
+// Every Brazilian mobile has 9 digits after the area code; 8 digits starting 2 to 5 is a landline.
+export function brazilianNumberIssue(e164: string): BrazilianNumberIssue | null {
+  const match = BRAZIL_EIGHT_DIGIT_NUMBER.exec(e164);
+  if (!match) {
+    return null;
+  }
+  return Number(match[1]) <= 5 ? "landline" : "missingNinth";
+}
+
 export function isUuid(value: unknown): value is string {
   return typeof value === "string" && UUID_PATTERN.test(value);
 }
@@ -66,6 +78,11 @@ function invalid(field: string): ApiError {
   return new ApiError("INVALID_PAYLOAD", field);
 }
 
+const ISSUE_CODES = {
+  landline: "LANDLINE_NUMBER",
+  missingNinth: "MISSING_NINTH_DIGIT",
+} as const satisfies Record<BrazilianNumberIssue, ErrorCode>;
+
 function readPhone(raw: unknown): string | null {
   if (raw === undefined || raw === null) {
     return null;
@@ -79,6 +96,10 @@ function readPhone(raw: unknown): string | null {
   }
   if (!isE164(phone)) {
     throw invalid("contact_whatsapp");
+  }
+  const issue = brazilianNumberIssue(phone);
+  if (issue !== null) {
+    throw new ApiError(ISSUE_CODES[issue], "contact_whatsapp");
   }
   return phone;
 }

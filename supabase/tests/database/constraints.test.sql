@@ -355,5 +355,43 @@ select throws_like(
   '%"check_contact_consent"%', 'report consent without a number is rejected'
 );
 
+select throws_ok(
+  $$insert into public.submissions (category_id, suggestion_type, group_name, invite_code, is_content_attested, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000c1', 'existing_group', 'Fixo Teste', repeat('q', 22), true, '+553133334444', true, 'h')$$,
+  '23514', null, 'a Brazilian landline contact is rejected on submissions'
+);
+select throws_ok(
+  $$insert into public.submissions (category_id, suggestion_type, group_name, invite_code, is_content_attested, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000c1', 'existing_group', 'Sem Nove', repeat('r', 22), true, '+553199998888', true, 'h')$$,
+  '23514', null, 'a Brazilian mobile without the 9 is rejected on submissions'
+);
+select lives_ok(
+  $$insert into public.submissions (category_id, suggestion_type, group_name, invite_code, is_content_attested, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000c1', 'existing_group', 'Com Nove', repeat('v', 22), true, '+5531999998888', true, 'h')$$,
+  'a Brazilian mobile with the 9 is accepted on submissions'
+);
+select lives_ok(
+  $$insert into public.submissions (category_id, suggestion_type, group_name, invite_code, is_content_attested, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000c1', 'existing_group', 'Portugal', repeat('t', 22), true, '+351912345678', true, 'h')$$,
+  'a foreign number is not affected by the Brazilian rule'
+);
+select throws_ok(
+  $$insert into public.reports (group_id, reason, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000a1', 'broken_link', '+553133334444', true, 'h')$$,
+  '23514', null, 'a Brazilian landline contact is rejected on reports'
+);
+select throws_ok(
+  $$insert into public.reports (group_id, reason, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000a1', 'broken_link', '+553199998888', true, 'h')$$,
+  '23514', null, 'a Brazilian mobile without the 9 is rejected on reports'
+);
+insert into public.groups (id, category_id, name, invite_code)
+values ('00000000-0000-0000-0000-0000000000a9', '00000000-0000-0000-0000-0000000000c1', 'Grupo Relatado', repeat('x', 22));
+select lives_ok(
+  $$insert into public.reports (group_id, reason, new_invite_code, contact_whatsapp, is_contact_consented, ip_hash)
+    values ('00000000-0000-0000-0000-0000000000a9', 'broken_link', repeat('w', 22), '+5531999998888', true, 'h')$$,
+  'a Brazilian mobile with the 9 is accepted on reports'
+);
+
 select * from finish();
 rollback;

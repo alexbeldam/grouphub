@@ -159,6 +159,17 @@ describe("existing group suggestions", () => {
   });
 
   it.each([
+    ["a landline", "+553133334444", "LANDLINE_NUMBER"],
+    ["a mobile without the 9", "+553199998888", "MISSING_NINTH_DIGIT"],
+  ])("rejects %s with its own code and stores nothing", async (_label, phone, code) => {
+    const { error, inserted } = await rejectionOf(existingGroup({ contact_whatsapp: phone }));
+
+    expect(error.code).toBe(code);
+    expect(error.field).toBe("contact_whatsapp");
+    expect(inserted).toEqual([]);
+  });
+
+  it.each([
     ["both category fields", { suggested_category_name: "Esportes" }],
     ["neither category field", { category_id: undefined }],
     ["a malformed category id", { category_id: "abc" }],
