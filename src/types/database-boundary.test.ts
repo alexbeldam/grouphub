@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-const ALLOWED_IMPORTERS = ["/src/types/domain.ts", "/src/services/supabase.ts"];
+const ALLOWED_IMPORTERS = [
+  "/src/types/domain.ts",
+  "/src/services/supabase.ts",
+  "/src/services/adminSupabase.ts",
+];
 const DATABASE_IMPORT = /from\s+['"]@\/types\/database['"]/;
 
 const sources = import.meta.glob<string>("/src/**/*.{ts,tsx}", {
