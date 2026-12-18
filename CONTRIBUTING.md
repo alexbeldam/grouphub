@@ -147,9 +147,9 @@ The local stack is seeded with categories only (`supabase/seed.sql`). To exercis
 
 - **Branch off `main`:** start every change from the latest `main` and name the branch `<type>/<short-description>`, such as `feat/admin-triage`. Never push directly to `main`.
 
-- **Open a pull request to `main`:** there is no `develop` branch. The pull request pipeline ("Pipeline | Automated Testing & Quality Gate") runs format, type check, unit tests, database tests and the build. It must pass before the pull request can be merged, and it re-runs on every push to the branch.
+- **Open a pull request to `main`:** there is no `develop` branch. The pull request pipeline ("Pipeline | Automated Testing & Quality Gate") runs format, type check, unit tests, database tests and the build. It must pass before the pull request can be merged, and it runs when the pull request is opened and on every push to the branch, not when its description is edited. Runs of the same pull request queue instead of cancelling each other, and different pull requests run in parallel on separate runners.
 
-- **Keep it green:** the job summary on the run page shows the tail of the log when a check fails. If nothing in your code changed since the last passing run, the pipeline skips the checks and says so.
+- **Keep it green:** the job summary on the run page shows the tail of the log when a check fails. If the diff touches no backend, frontend or validation script file (for example a docs-only change), the pipeline skips the checks, stays green and says so in the summary. A manual dispatch always runs them.
 
 - **Pull request description:** explain what changed and why, and list any new or changed pt-BR strings.
 
