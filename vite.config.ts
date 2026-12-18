@@ -1,0 +1,46 @@
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  base: process.env["BASE_PATH"] ?? "/",
+  plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: "react",
+              test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
+            },
+            { name: "supabase", test: /node_modules[\\/]@supabase[\\/]/ },
+            { name: "vendor", test: /node_modules[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    include: [
+      "src/**/*.test.{ts,tsx}",
+      "workers/*/src/**/*.test.ts",
+      "supabase/functions/**/*.test.ts",
+    ],
+    css: false,
+    env: {
+      VITE_SUPABASE_URL: "http://127.0.0.1:54321",
+      VITE_SUPABASE_ANON_KEY: "test-anon-key",
+      VITE_TURNSTILE_SITE_KEY: "1x00000000000000000000AA",
+      VITE_CONTACT_EMAIL: "contact@example.test",
+    },
+  },
+});
