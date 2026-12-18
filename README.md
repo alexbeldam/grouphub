@@ -151,7 +151,7 @@ Pull requests into `main` run format, type check, unit tests, database tests and
 
 The workflow expects these in the repository settings:
 
-- **Variables:** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_CONTACT_EMAIL`, `SUPABASE_PROJECT_REF`
+- **Variables:** `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY`, `VITE_CONTACT_EMAIL`, `SUPABASE_PROJECT_REF`, `SUPABASE_POOLER_HOST` (the session pooler host from the dashboard's Connect dialog, for example `aws-0-us-east-1.pooler.supabase.com`)
 - **Secrets:** `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`
 
 Edge Function secrets (`TURNSTILE_SECRET_KEY`, `IP_HASH_SALT`) are set directly on the Supabase project, never from the workflow. A missing variable or secret fails the run with a summary naming it.
