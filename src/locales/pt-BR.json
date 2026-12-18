@@ -1,0 +1,138 @@
+{
+  "app": {
+    "name": "GroupHub",
+    "nameStart": "Group",
+    "nameAccent": "Hub"
+  },
+  "header": {
+    "subtitle": "Grupos e canais de WhatsApp da UFMG, reunidos por estudantes num só lugar.",
+    "about": "Sobre e regras",
+    "suggest": "Sugerir grupo",
+    "suggestShort": "Sugerir",
+    "suggestAria": "Sugerir grupo",
+    "comingSoon": "Em breve",
+    "themeToLight": "Mudar para o tema claro",
+    "themeToDark": "Mudar para o tema escuro"
+  },
+  "about": {
+    "title": "Sobre e regras",
+    "description": "Sobre o projeto, aviso legal, regras da comunidade e privacidade.",
+    "close": "Fechar",
+    "aboutHeading": "Sobre",
+    "aboutBody": "O GroupHub é mantido por um grupo independente de estudantes para facilitar a busca por grupos e canais de WhatsApp ativos.",
+    "disclaimerHeading": "Aviso",
+    "disclaimerBody": "Este é um projeto não oficial, feito por estudantes, sem vínculo, patrocínio ou aprovação da Universidade Federal de Minas Gerais (UFMG). Também não é afiliado à Meta nem ao WhatsApp. Os grupos e canais de terceiros são moderados de forma independente pelos seus administradores.",
+    "editorialHeading": "Critério editorial",
+    "editorialBody": "Nossa equipe se reserva o direito de revisar, aprovar ou remover listagens para manter o diretório seguro, relevante e confiável.",
+    "rulesHeading": "Regras da comunidade",
+    "rules": {
+      "onlyWhatsapp": "Só grupos e canais de WhatsApp.",
+      "noPrivateProfit": "Não são aceitos grupos vinculados a iniciativas privadas que lucram com a comunidade estudantil.",
+      "zeroTolerance": "Nada de spam, ódio, assédio, conteúdo adulto ou violência.",
+      "checkExisting": "Veja a lista antes de enviar. Só envie um segundo grupo igual se o listado estiver lotado.",
+      "noFalse": "Não faça denúncias falsas nem envios automáticos."
+    },
+    "privacyHeading": "Privacidade",
+    "privacyBody": "Quando você envia uma sugestão ou denúncia, coletamos os dados do grupo informado, seu número de WhatsApp, com o seu consentimento registrado para ser contatado(a), e uma versão embaralhada (hash) do seu IP, usada só para controle de abuso. Só os administradores do hub têm acesso a esses dados, e eles são apagados de forma permanente assim que o pedido é tratado.",
+    "privacyContact": "Para pedir a exclusão antes disso, escreva para"
+  },
+  "directory": {
+    "loading": "Carregando grupos...",
+    "errorTitle": "Não foi possível carregar a lista",
+    "errorBody": "Verifique sua conexão e tente de novo.",
+    "stale": "Os dados podem estar desatualizados. Não foi possível atualizar a lista agora.",
+    "retry": "Tentar de novo",
+    "emptyTitle": "Ainda não há grupos por aqui",
+    "emptyBody": "Os primeiros grupos e canais serão listados em breve. Volte mais tarde.",
+    "expandAll": "Expandir tudo",
+    "collapseAll": "Recolher tudo",
+    "results_zero": "{{count}} resultados",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados"
+  },
+  "footer": {
+    "navLabel": "Links do rodapé",
+    "about": "Sobre e regras",
+    "suggest": "Sugerir um grupo",
+    "request": "Pedir atualização ou remoção",
+    "comingSoon": "Em breve",
+    "disclaimer": "Projeto independente de estudantes, sem vínculo com a UFMG.",
+    "credit": "Feito por <author>Alex Souza</author> · Código aberto no <repo>GitHub</repo>: dê uma estrela ou ajude a melhorar."
+  },
+  "category": {
+    "ariaLabel_one": "{{name}}, {{count}} grupo",
+    "ariaLabel_other": "{{name}}, {{count}} grupos"
+  },
+  "status": {
+    "active": "Ativo",
+    "full": "Lotado",
+    "link_broken": "Link quebrado"
+  },
+  "chip": {
+    "new": "Novo",
+    "channel": "Canal"
+  },
+  "badge": {
+    "official": "Nosso",
+    "thirdParty": "De terceiros"
+  },
+  "admin": {
+    "placeholder": "Painel administrativo em breve.",
+    "backToDirectory": "Voltar ao diretório"
+  },
+  "search": {
+    "label": "Buscar grupos e canais",
+    "placeholder": "Buscar grupos e canais",
+    "clear": "Limpar busca"
+  },
+  "filters": {
+    "reset": "Limpar filtros",
+    "scrollStart": "Rolar filtros para a esquerda",
+    "scrollEnd": "Rolar filtros para a direita",
+    "kind": {
+      "label": "Tipo",
+      "group": "Grupos",
+      "channel": "Canais"
+    },
+    "availability": {
+      "label": "Disponibilidade",
+      "active": "Somente ativos",
+      "full": "Lotado",
+      "link_broken": "Link quebrado"
+    },
+    "ownership": {
+      "label": "Administração",
+      "official": "Nossos",
+      "community": "De terceiros"
+    }
+  },
+  "empty": {
+    "title": "Nenhum grupo encontrado",
+    "body": "Tente outros termos ou limpe os filtros. Conhece um grupo que falta aqui?",
+    "suggest": "Sugerir um grupo",
+    "comingSoon": "Em breve"
+  },
+  "detail": {
+    "close": "Fechar",
+    "category": "Categoria",
+    "updatedOn": "Atualizado em",
+    "join": "Entrar no grupo",
+    "follow": "Seguir canal",
+    "opening": "Abrindo…",
+    "retry": "Tentar de novo",
+    "report": "Informar um problema",
+    "reportNotFull": "Avisar que não está mais lotado",
+    "submitNewLink": "Enviar novo link",
+    "comingSoon": "Em breve",
+    "fullNotice": "Este grupo atingiu o limite de participantes do WhatsApp. Se houver vaga, avise a gente.",
+    "brokenNotice": "O link de convite deste grupo não funciona mais. Se você tem o link novo, envie para a gente.",
+    "tabMessage": "Abrindo o convite do WhatsApp…"
+  },
+  "joinError": {
+    "generic": "Não foi possível abrir o convite. Tente de novo.",
+    "turnstileFailed": "Não conseguimos confirmar que você é uma pessoa. Recarregue a página e tente de novo.",
+    "rateLimited": "Muitas tentativas seguidas. Espere um minuto e tente de novo.",
+    "groupNotAvailable": "Este grupo não está mais disponível. Atualize a lista para ver o estado atual.",
+    "network": "Sem conexão. Verifique a internet e tente de novo."
+  }
+}
