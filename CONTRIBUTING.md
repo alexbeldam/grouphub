@@ -14,11 +14,12 @@ This project uses [`pnpm`](https://pnpm.io/) for dependencies and the [Supabase 
 pnpm install
 cp .env.example .env
 cp supabase/functions/.env.example supabase/functions/.env
-pnpm exec supabase start
+pnpm stack:start
+pnpm functions:serve
 pnpm dev
 ```
 
-Copy the example env files as shown and set `VITE_SUPABASE_ANON_KEY` to the anon key printed by `pnpm exec supabase status`. The example files use Cloudflare's Turnstile test keys, which are for local development and CI only.
+Copy the example env files as shown and set `VITE_SUPABASE_ANON_KEY` to the anon key printed by `pnpm exec supabase status`. Run `pnpm functions:serve` in its own terminal: joining a group, suggesting one and reporting all go through the Edge Functions. The example files use Cloudflare's Turnstile test keys, which are for local development and CI only.
 
 The local stack is the only development environment. Please never point your work at the hosted project.
 
