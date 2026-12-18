@@ -11,5 +11,6 @@ export { GroupDetail } from "./features/GroupDetail/GroupDetail";
 export { GroupCard } from "./features/GroupCard/GroupCard";
 export { GroupsDataProvider } from "./features/GroupsDataProvider/GroupsDataProvider";
 export { PageHeader } from "./features/PageHeader/PageHeader";
+export { ResponsiveModal, type ModalParts } from "./features/ResponsiveModal/ResponsiveModal";
 export { SearchHeader } from "./features/SearchHeader/SearchHeader";
 export { ThemeToggle } from "./features/ThemeToggle/ThemeToggle";
