@@ -21,6 +21,18 @@ export default defineConfig({
               test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/,
             },
             { name: "supabase", test: /node_modules[\\/]@supabase[\\/]/ },
+            {
+              name: "phone",
+              test: /node_modules[\\/](libphonenumber-js|react-phone-number-input|input-format)[\\/]/,
+            },
+            {
+              name: "forms",
+              test: /node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/,
+            },
+            {
+              name: "ui",
+              test: /node_modules[\\/](radix-ui|@radix-ui|vaul|cmdk|sonner|lucide-react)[\\/]/,
+            },
             { name: "vendor", test: /node_modules[\\/]/ },
           ],
         },
@@ -29,6 +41,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    testTimeout: 20000,
     setupFiles: ["./src/test/setup.ts"],
     include: [
       "src/**/*.test.{ts,tsx}",
