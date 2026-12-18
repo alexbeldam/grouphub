@@ -4,49 +4,43 @@ import { requestInvite, type InviteFailure } from "@/services/invite";
 export type JoinState =
   | { status: "idle" }
   | { status: "loading"; previous?: InviteFailure }
-  | { status: "error"; reason: InviteFailure };
+  | { status: "error"; reason: InviteFailure }
+  | { status: "blocked"; url: string };
 
 interface JoinInviteOptions {
   groupId: string;
   getToken: () => Promise<string>;
-  loadingMessage: string;
 }
 
-function showMessage(tab: Window, message: string) {
-  try {
-    tab.document.title = message;
-    tab.document.body.textContent = message;
-  } catch {
-    return;
-  }
-}
-
-export function useJoinInvite({ groupId, getToken, loadingMessage }: JoinInviteOptions) {
+export function useJoinInvite({ groupId, getToken }: JoinInviteOptions) {
   const [state, setState] = useState<JoinState>({ status: "idle" });
   const inFlight = useRef(false);
 
-  const fail = (reason: InviteFailure, tab: Window | null) => {
-    tab?.close();
-    setState({ status: "error", reason });
+  const open = (url: string) => {
+    const tab = window.open(url, "_blank");
+    if (!tab) {
+      setState({ status: "blocked", url });
+      return;
+    }
+    tab.opener = null;
+    setState({ status: "idle" });
   };
 
-  const run = async (tab: Window) => {
+  const run = async () => {
     let token: string;
     try {
       token = await getToken();
     } catch {
-      fail("TURNSTILE_FAILED", tab);
+      setState({ status: "error", reason: "TURNSTILE_FAILED" });
       return;
     }
 
     const result = await requestInvite(groupId, token);
     if (!result.ok) {
-      fail(result.reason, tab);
+      setState({ status: "error", reason: result.reason });
       return;
     }
-
-    tab.location.href = result.url;
-    setState({ status: "idle" });
+    open(result.url);
   };
 
   const join = () => {
@@ -54,24 +48,18 @@ export function useJoinInvite({ groupId, getToken, loadingMessage }: JoinInviteO
       return;
     }
 
-    const tab = window.open("", "_blank");
-    if (!tab) {
-      fail("UNKNOWN", null);
-      return;
-    }
-    tab.opener = null;
-    showMessage(tab, loadingMessage);
-
     inFlight.current = true;
     setState((current) =>
       current.status === "error"
         ? { status: "loading", previous: current.reason }
         : { status: "loading" },
     );
-    void run(tab).finally(() => {
+    void run().finally(() => {
       inFlight.current = false;
     });
   };
 
-  return { state, join };
+  const reset = () => setState({ status: "idle" });
+
+  return { state, join, reset };
 }

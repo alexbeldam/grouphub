@@ -9,9 +9,6 @@ vi.mock("@/services/invite", () => ({ requestInvite: requestInviteMock }));
 
 interface FakeTab {
   opener: unknown;
-  document: { title: string; body: { textContent: string } };
-  location: { href: string };
-  close: ReturnType<typeof vi.fn>;
 }
 
 const INVITE_URL = "https://chat.whatsapp.com/secret-code";
@@ -20,12 +17,7 @@ let tab: FakeTab;
 let openMock: ReturnType<typeof vi.fn>;
 
 beforeEach(() => {
-  tab = {
-    opener: "window",
-    document: { title: "", body: { textContent: "" } },
-    location: { href: "" },
-    close: vi.fn(),
-  };
+  tab = { opener: "window" };
   openMock = vi.fn(() => tab);
   vi.stubGlobal("open", openMock);
   requestInviteMock.mockReset();
@@ -36,57 +28,51 @@ afterEach(() => {
 });
 
 function renderJoin(getToken: () => Promise<string> = () => Promise.resolve("token-1")) {
-  return renderHook(() =>
-    useJoinInvite({ groupId: "group-1", getToken, loadingMessage: "Abrindo convite" }),
-  );
+  return renderHook(() => useJoinInvite({ groupId: "group-1", getToken }));
 }
 
 describe("useJoinInvite", () => {
-  it("opens the blank tab synchronously before any await and cuts the opener", () => {
-    const getToken = vi.fn(() => new Promise<string>(() => undefined));
-    const { result } = renderJoin(getToken);
-
-    act(() => {
-      result.current.join();
-      expect(openMock).toHaveBeenCalledWith("", "_blank");
-      expect(tab.opener).toBeNull();
-    });
-  });
-
-  it("shows the loading message in the blank tab before any await", () => {
-    const getToken = vi.fn(() => new Promise<string>(() => undefined));
-    const { result } = renderJoin(getToken);
-
-    act(() => {
-      result.current.join();
-      expect(tab.document.title).toBe("Abrindo convite");
-      expect(tab.document.body.textContent).toBe("Abrindo convite");
-    });
-  });
-
-  it("still navigates when the tab document is not writable", async () => {
-    requestInviteMock.mockResolvedValue({ ok: true, url: INVITE_URL });
-    Object.defineProperty(tab, "document", {
-      get() {
-        throw new Error("blocked");
-      },
-    });
+  it("opens no tab while the invite is being requested", async () => {
+    requestInviteMock.mockReturnValue(new Promise(() => undefined));
     const { result } = renderJoin();
 
-    await act(async () => result.current.join());
+    act(() => result.current.join());
+    await vi.waitFor(() => expect(requestInviteMock).toHaveBeenCalled());
 
-    expect(tab.location.href).toBe(INVITE_URL);
+    expect(openMock).not.toHaveBeenCalled();
   });
 
-  it("navigates the tab only after a successful request", async () => {
+  it("opens the invite in a new tab with the opener cut once it arrives", async () => {
     requestInviteMock.mockResolvedValue({ ok: true, url: INVITE_URL });
     const { result } = renderJoin();
 
     await act(async () => result.current.join());
 
     expect(requestInviteMock).toHaveBeenCalledWith("group-1", "token-1");
-    expect(tab.location.href).toBe(INVITE_URL);
-    expect(tab.close).not.toHaveBeenCalled();
+    expect(openMock).toHaveBeenCalledTimes(1);
+    expect(openMock).toHaveBeenCalledWith(INVITE_URL, "_blank");
+    expect(tab.opener).toBeNull();
+    expect(result.current.state).toEqual({ status: "idle" });
+  });
+
+  it("hands over the invite link when the browser blocks the new tab", async () => {
+    requestInviteMock.mockResolvedValue({ ok: true, url: INVITE_URL });
+    openMock.mockReturnValue(null);
+    const { result } = renderJoin();
+
+    await act(async () => result.current.join());
+
+    expect(result.current.state).toEqual({ status: "blocked", url: INVITE_URL });
+  });
+
+  it("returns to idle when the blocked link is dismissed", async () => {
+    requestInviteMock.mockResolvedValue({ ok: true, url: INVITE_URL });
+    openMock.mockReturnValue(null);
+    const { result } = renderJoin();
+    await act(async () => result.current.join());
+
+    act(() => result.current.reset());
+
     expect(result.current.state).toEqual({ status: "idle" });
   });
 
@@ -100,9 +86,10 @@ describe("useJoinInvite", () => {
     expect(result.current.state).toEqual({ status: "loading" });
 
     act(() => result.current.join());
-    expect(openMock).toHaveBeenCalledTimes(1);
+    expect(requestInviteMock).toHaveBeenCalledTimes(1);
 
     await act(async () => finish({ ok: true, url: INVITE_URL }));
+    expect(openMock).toHaveBeenCalledTimes(1);
     expect(result.current.state).toEqual({ status: "idle" });
   });
 
@@ -112,14 +99,13 @@ describe("useJoinInvite", () => {
     "GROUP_NOT_AVAILABLE",
     "NETWORK",
     "UNKNOWN",
-  ] as const)("closes the tab and reports %s without navigating", async (reason) => {
+  ] as const)("reports %s without opening anything", async (reason) => {
     requestInviteMock.mockResolvedValue({ ok: false, reason });
     const { result } = renderJoin();
 
     await act(async () => result.current.join());
 
-    expect(tab.close).toHaveBeenCalledTimes(1);
-    expect(tab.location.href).toBe("");
+    expect(openMock).not.toHaveBeenCalled();
     expect(result.current.state).toEqual({ status: "error", reason });
   });
 
@@ -129,21 +115,11 @@ describe("useJoinInvite", () => {
     await act(async () => result.current.join());
 
     expect(requestInviteMock).not.toHaveBeenCalled();
-    expect(tab.close).toHaveBeenCalledTimes(1);
+    expect(openMock).not.toHaveBeenCalled();
     expect(result.current.state).toEqual({ status: "error", reason: "TURNSTILE_FAILED" });
   });
 
-  it("reports the generic failure when the browser blocks the new tab", async () => {
-    openMock.mockReturnValue(null);
-    const { result } = renderJoin();
-
-    await act(async () => result.current.join());
-
-    expect(requestInviteMock).not.toHaveBeenCalled();
-    expect(result.current.state).toEqual({ status: "error", reason: "UNKNOWN" });
-  });
-
-  it("retries with a fresh tab and clears the error on success", async () => {
+  it("clears the error after a successful retry", async () => {
     requestInviteMock.mockResolvedValueOnce({ ok: false, reason: "NETWORK" });
     const { result } = renderJoin();
     await act(async () => result.current.join());
@@ -152,8 +128,7 @@ describe("useJoinInvite", () => {
     requestInviteMock.mockResolvedValueOnce({ ok: true, url: INVITE_URL });
     await act(async () => result.current.join());
 
-    expect(openMock).toHaveBeenCalledTimes(2);
-    expect(tab.location.href).toBe(INVITE_URL);
+    expect(openMock).toHaveBeenCalledWith(INVITE_URL, "_blank");
     expect(result.current.state).toEqual({ status: "idle" });
   });
 
