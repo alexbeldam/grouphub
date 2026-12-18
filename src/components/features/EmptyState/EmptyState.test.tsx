@@ -6,7 +6,7 @@ import "@/i18n";
 
 describe("EmptyState", () => {
   it("explains that nothing matched and how to recover", () => {
-    render(<EmptyState />);
+    render(<EmptyState onSuggest={vi.fn()} />);
 
     expect(screen.getByRole("heading", { name: "Nenhum grupo encontrado" })).toBeInTheDocument();
     expect(screen.getByText(/Tente outros termos ou limpe os filtros/)).toBeInTheDocument();
@@ -26,14 +26,5 @@ describe("EmptyState", () => {
     await user.click(button);
 
     expect(onSuggest).toHaveBeenCalledTimes(1);
-  });
-
-  it("disables the suggest button and labels it as coming soon without a handler", () => {
-    render(<EmptyState />);
-
-    const button = screen.getByRole("button", { name: /Sugerir um grupo/ });
-
-    expect(button).toBeDisabled();
-    expect(button).toHaveTextContent("Em breve");
   });
 });

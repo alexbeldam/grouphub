@@ -4,6 +4,10 @@ import userEvent from "@testing-library/user-event";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
+import { ReportDialog } from "@/components/features/ReportDialog/ReportDialog";
+import { ReportProvider } from "@/components/features/ReportProvider/ReportProvider";
+import { SuggestDialog } from "@/components/features/SuggestDialog/SuggestDialog";
+import { SuggestProvider } from "@/components/features/SuggestProvider/SuggestProvider";
 import { DirectoryHost } from "@/pages/DirectoryHost/DirectoryHost";
 import { makeCategory, makeGroup } from "@/utils/testFactories";
 import "@/i18n";
@@ -43,7 +47,13 @@ function renderPage(seed?: typeof groups) {
   }
   const view = render(
     <QueryClientProvider client={client}>
-      <DirectoryHost />
+      <SuggestProvider>
+        <ReportProvider>
+          <DirectoryHost />
+          <SuggestDialog />
+          <ReportDialog />
+        </ReportProvider>
+      </SuggestProvider>
     </QueryClientProvider>,
   );
   return { client, ...view };
@@ -131,6 +141,67 @@ describe("DirectoryHost About dialog", () => {
 
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(button).toHaveFocus();
+  });
+});
+
+describe("DirectoryHost Suggest entries", () => {
+  beforeEach(() => {
+    fetchGroupsMock.mockReset();
+    fetchGroupsMock.mockResolvedValue(groups);
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(() => ({
+        matches: true,
+        addEventListener: () => undefined,
+        removeEventListener: () => undefined,
+      })),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  async function expectOpensOnChooseStep(opener: () => HTMLElement) {
+    const user = userEvent.setup();
+    const button = opener();
+
+    await user.click(button);
+
+    const dialog = screen.getByRole("dialog", { name: "Sugerir um grupo" });
+    expect(within(dialog).getByText("Quem é você neste pedido?")).toBeInTheDocument();
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+
+    await user.keyboard("{Escape}");
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
+    expect(button).toHaveFocus();
+  }
+
+  it("opens from the header pill", async () => {
+    renderPage(groups);
+
+    await expectOpensOnChooseStep(() =>
+      within(screen.getByRole("banner")).getByRole("button", { name: "Sugerir grupo" }),
+    );
+  });
+
+  it("opens from the footer link", async () => {
+    renderPage(groups);
+
+    await expectOpensOnChooseStep(() =>
+      within(screen.getByRole("contentinfo")).getByRole("button", { name: "Sugerir um grupo" }),
+    );
+  });
+
+  it("opens from the empty search state", async () => {
+    const user = userEvent.setup();
+    renderPage(groups);
+    await user.type(searchbox(), "zzzzzz");
+
+    await expectOpensOnChooseStep(() =>
+      within(screen.getByRole("main")).getByRole("button", { name: "Sugerir um grupo" }),
+    );
   });
 });
 
@@ -232,15 +303,24 @@ describe("DirectoryHost search and filters", () => {
     expect(screen.queryByRole("button", { name: "Limpar filtros" })).not.toBeInTheDocument();
   });
 
-  it("shows the empty state with a disabled suggest button when nothing matches", async () => {
+  it("shows the empty state with an enabled suggest button when nothing matches", async () => {
     renderPage();
     await screen.findByText(/Educação \(1\)/);
 
     await userEvent.type(searchbox(), "zzzzqq");
 
     expect(screen.getByRole("heading", { name: "Nenhum grupo encontrado" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Sugerir um grupo/ })).toBeDisabled();
+    expect(
+      within(screen.getByRole("main")).getByRole("button", { name: "Sugerir um grupo" }),
+    ).toBeEnabled();
     expect(screen.getByText("0 resultados")).toBeInTheDocument();
+  });
+
+  it("lets the results row wrap so the expand button never widens a narrow page", async () => {
+    renderPage();
+    await screen.findByText(/Educação \(1\)/);
+
+    expect(screen.getByText(/resultados?$/).parentElement).toHaveClass("flex-wrap");
   });
 
   it("opens the group detail from a card and closes it on Escape", async () => {
@@ -331,7 +411,9 @@ describe("DirectoryHost data states", () => {
       await screen.findByRole("heading", { name: "Ainda não há grupos por aqui" }),
     ).toBeInTheDocument();
     expect(searchbox()).toBeDisabled();
-    expect(screen.queryByRole("button", { name: /Sugerir um grupo/ })).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole("main")).queryByRole("button", { name: /Sugerir um grupo/ }),
+    ).not.toBeInTheDocument();
   });
 
   it("keeps accordion, filters and the open detail when background data replaces the list", async () => {

@@ -30,3 +30,5 @@ export { PhoneField } from "./commons/PhoneField/PhoneField";
 export { SubmitButton } from "./commons/SubmitButton/SubmitButton";
 export { ThankYou } from "./commons/ThankYou/ThankYou";
 export { Turnstile, type TurnstileHandle } from "./features/Turnstile/Turnstile";
+export { InfoTip } from "./commons/InfoTip/InfoTip";
+export { LegendButton } from "./features/LegendButton/LegendButton";

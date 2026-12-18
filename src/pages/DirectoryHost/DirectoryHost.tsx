@@ -17,6 +17,8 @@ import {
 import { useAccordionState } from "@/hooks/accordion";
 import { useDirectoryFilters, type DirectoryFilters } from "@/hooks/directoryFilters";
 import { useGroups } from "@/hooks/groups";
+import { useReport } from "@/hooks/report";
+import { useSuggest } from "@/hooks/suggest";
 import { usePrefersReducedMotion } from "@/hooks/reducedMotion";
 import { createGroupFilter } from "@/utils/filterGroups";
 import { groupByCategory } from "@/utils/groupByCategory";
@@ -25,7 +27,7 @@ import type { Group } from "@/types/domain";
 interface DirectoryListProps {
   groups: Group[];
   directoryFilters: DirectoryFilters;
-  onSuggest?: () => void;
+  onSuggest: () => void;
 }
 
 function DirectoryList({ groups, directoryFilters, onSuggest }: DirectoryListProps) {
@@ -33,6 +35,7 @@ function DirectoryList({ groups, directoryFilters, onSuggest }: DirectoryListPro
   const { query, filters, isFiltering } = directoryFilters;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = groups.find((group) => group.id === selectedId) ?? null;
+  const { openReport } = useReport();
   const now = new Date();
   const applyFilters = useMemo(() => createGroupFilter(groups), [groups]);
   const matches = applyFilters(query, filters);
@@ -44,7 +47,7 @@ function DirectoryList({ groups, directoryFilters, onSuggest }: DirectoryListPro
 
   return (
     <>
-      <div className='flex items-center justify-between gap-2'>
+      <div className='flex flex-wrap items-center justify-between gap-x-2'>
         <p aria-live='polite' className='text-[13px] text-muted-foreground'>
           {t("directory.results", { count: matches.length })}
         </p>
@@ -62,7 +65,12 @@ function DirectoryList({ groups, directoryFilters, onSuggest }: DirectoryListPro
         now={now}
         onSelect={(group) => setSelectedId(group.id)}
       />
-      <GroupDetail group={selected} now={now} onClose={() => setSelectedId(null)} />
+      <GroupDetail
+        group={selected}
+        now={now}
+        onClose={() => setSelectedId(null)}
+        onReport={openReport}
+      />
     </>
   );
 }
@@ -77,7 +85,8 @@ export function DirectoryHost() {
   const retry = () => void state.retry();
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const openAbout = () => setIsAboutOpen(true);
-  const onSuggest: (() => void) | undefined = undefined;
+  const { openSuggest: onSuggest } = useSuggest();
+  const { openReportPicker } = useReport();
 
   return (
     <div
@@ -111,7 +120,7 @@ export function DirectoryHost() {
           )}
         </div>
       </main>
-      <Footer onOpenAbout={openAbout} onSuggest={onSuggest} />
+      <Footer onOpenAbout={openAbout} onSuggest={onSuggest} onRequest={openReportPicker} />
       <AboutDialog open={isAboutOpen} onClose={() => setIsAboutOpen(false)} />
     </div>
   );

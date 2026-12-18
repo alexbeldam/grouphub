@@ -12,7 +12,7 @@ interface ScrollMetrics {
   scrollLeft: number;
 }
 
-function renderPills() {
+function renderPills(disabled = false) {
   render(
     <FilterPills
       filters={{ kind: null, availability: null, ownership: null }}
@@ -21,7 +21,7 @@ function renderPills() {
       onToggleOwnership={vi.fn()}
       onReset={vi.fn()}
       isFiltering={false}
-      disabled={false}
+      disabled={disabled}
     />,
   );
 
@@ -146,6 +146,16 @@ describe("FilterPills scroll feedback", () => {
     });
   });
 
+  it("keeps the 32px disc but extends its hit area to 44px", () => {
+    const scroller = renderPills();
+
+    setMetrics(scroller, { scrollWidth: 600, clientWidth: 300, scrollLeft: 120 });
+
+    [START_NAME, END_NAME].forEach((name) => {
+      expect(getControl(name)).toHaveClass("size-8", "before:absolute", "before:-inset-1.5");
+    });
+  });
+
   it("flags which edges have hidden content so the matching side fades", () => {
     const scroller = renderPills();
     const wrapper = scroller.parentElement;
@@ -161,16 +171,16 @@ describe("FilterPills scroll feedback", () => {
     expect(wrapper).toHaveAttribute("data-end", "true");
   });
 
-  it("bleeds the bar to the screen edges while aligning its content to the page margin", () => {
+  it("bleeds the bar to the start edge while aligning its content to the page margin", () => {
     const scroller = renderPills();
 
     expect(scroller).toHaveClass(
-      "-mx-4",
-      "px-4",
-      "scroll-px-4",
-      "md:-mx-6",
-      "md:px-6",
-      "md:scroll-px-6",
+      "-ml-4",
+      "pl-4",
+      "scroll-pl-4",
+      "md:-ml-6",
+      "md:pl-6",
+      "md:scroll-pl-6",
     );
   });
 
@@ -218,5 +228,24 @@ describe("FilterPills focus ring", () => {
       expect(control).not.toHaveClass("outline-none");
       expect(control).not.toHaveClass("outline-hidden");
     }
+  });
+});
+
+describe("FilterPills legend", () => {
+  it("ends the bar with the legend button outside the scroller", () => {
+    const scroller = renderPills();
+
+    const legend = screen.getByRole("button", { name: "Legenda dos selos" });
+    const focusable = screen.getAllByRole("button");
+
+    expect(focusable.at(-1)).toBe(legend);
+    expect(scroller).not.toContainElement(legend);
+    expect(legend).toHaveClass("size-11");
+  });
+
+  it("hides the legend while the directory is loading, failed or empty", () => {
+    renderPills(true);
+
+    expect(screen.queryByRole("button", { name: "Legenda dos selos" })).not.toBeInTheDocument();
   });
 });

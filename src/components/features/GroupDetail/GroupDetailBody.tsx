@@ -14,12 +14,15 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { useRef, type ComponentType, type ReactNode } from "react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { InfoTip } from "@/components/commons/InfoTip/InfoTip";
 import { StatusBadge } from "@/components/commons/StatusBadge/StatusBadge";
+import type { ModalParts } from "@/components/features/ResponsiveModal/ResponsiveModal";
 import { Turnstile, type TurnstileHandle } from "@/components/features/Turnstile/Turnstile";
 import { Button } from "@/components/ui/button";
 import { useJoinInvite } from "@/hooks/invite";
+import type { ReportPreset } from "@/hooks/report";
 import { inviteErrorKey } from "@/services/invite";
 import type { Group } from "@/types/domain";
 import { cn } from "@/utils/cn";
@@ -32,41 +35,30 @@ const ACTION = "h-11 w-full gap-2 px-4.5 font-semibold";
 
 const dateFormat = new Intl.DateTimeFormat("pt-BR");
 
-interface ChildrenProps {
-  children: ReactNode;
-}
-
-export interface GroupDetailParts {
-  Title: ComponentType<ChildrenProps>;
-  Description: ComponentType<ChildrenProps>;
-  Close: ComponentType<ChildrenProps>;
-}
-
 interface GroupDetailBodyProps {
   group: Group;
   now: Date;
-  parts: GroupDetailParts;
+  parts: ModalParts;
+  onReport: (preset?: ReportPreset) => void;
 }
 
-interface ComingSoonActionProps {
+interface ReportActionProps {
   icon: LucideIcon;
   label: string;
   variant: "default" | "secondary" | "outline";
+  onClick: () => void;
 }
 
-function ComingSoonAction({ icon: Icon, label, variant }: ComingSoonActionProps) {
-  const { t } = useTranslation();
-
+function ReportAction({ icon: Icon, label, variant, onClick }: ReportActionProps) {
   return (
-    <Button type='button' variant={variant} disabled className={ACTION}>
+    <Button type='button' variant={variant} onClick={onClick} className={ACTION}>
       <Icon size={16} aria-hidden='true' />
       {label}
-      <span className='font-normal'>({t("detail.comingSoon")})</span>
     </Button>
   );
 }
 
-export function GroupDetailBody({ group, now, parts }: GroupDetailBodyProps) {
+export function GroupDetailBody({ group, now, parts, onReport }: GroupDetailBodyProps) {
   const { Title, Description, Close } = parts;
   const { t } = useTranslation();
   const turnstile = useRef<TurnstileHandle>(null);
@@ -80,6 +72,8 @@ export function GroupDetailBody({ group, now, parts }: GroupDetailBodyProps) {
   const failure = state.status === "error" ? state.reason : isLoading ? state.previous : undefined;
   const isUnavailable = failure === "GROUP_NOT_AVAILABLE";
   const canRetry = failure !== undefined && !isUnavailable;
+  const ownershipTerm = t(group.is_official ? "badge.official" : "badge.thirdParty");
+  const ownershipTip = group.is_official ? "tips.ownership.official" : "tips.ownership.thirdParty";
   const idleLabel = t(isChannel ? "detail.follow" : "detail.join");
   const primaryLabel = isLoading ? t("detail.opening") : canRetry ? t("detail.retry") : idleLabel;
 
@@ -101,11 +95,15 @@ export function GroupDetailBody({ group, now, parts }: GroupDetailBodyProps) {
                 {t("badge.thirdParty")}
               </span>
             )}
+            <InfoTip term={ownershipTerm}>{t(ownershipTip)}</InfoTip>
             {isChannel && (
-              <span className={cn(CHIP, "border-border-strong text-foreground")}>
-                <Megaphone size={12} aria-hidden='true' />
-                {t("chip.channel")}
-              </span>
+              <>
+                <span className={cn(CHIP, "border-border-strong text-foreground")}>
+                  <Megaphone size={12} aria-hidden='true' />
+                  {t("chip.channel")}
+                </span>
+                <InfoTip term={t("chip.channel")}>{t("tips.channel")}</InfoTip>
+              </>
             )}
             {isNew(group, now) && (
               <span
@@ -115,6 +113,7 @@ export function GroupDetailBody({ group, now, parts }: GroupDetailBodyProps) {
               </span>
             )}
             <StatusBadge status={group.status} className='h-6 text-[13px]' />
+            <InfoTip term={t(`status.${group.status}`)}>{t(`tips.status.${group.status}`)}</InfoTip>
           </div>
         </div>
         <Close>
@@ -209,12 +208,27 @@ export function GroupDetailBody({ group, now, parts }: GroupDetailBodyProps) {
           )}
         </div>
         {group.status === "full" && (
-          <ComingSoonAction icon={Plus} label={t("detail.reportNotFull")} variant='secondary' />
+          <ReportAction
+            icon={Plus}
+            label={t("detail.reportNotFull")}
+            variant='secondary'
+            onClick={() => onReport({ reason: "not_full" })}
+          />
         )}
         {group.status === "link_broken" && (
-          <ComingSoonAction icon={Plus} label={t("detail.submitNewLink")} variant='default' />
+          <ReportAction
+            icon={Plus}
+            label={t("detail.submitNewLink")}
+            variant='default'
+            onClick={() => onReport({ reason: "broken_link", linkChoice: "have" })}
+          />
         )}
-        <ComingSoonAction icon={Flag} label={t("detail.report")} variant='outline' />
+        <ReportAction
+          icon={Flag}
+          label={t("detail.report")}
+          variant='outline'
+          onClick={() => onReport()}
+        />
       </div>
 
       {isActive && <Turnstile ref={turnstile} />}
