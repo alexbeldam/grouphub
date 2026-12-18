@@ -5,7 +5,7 @@ const linkClass =
   "inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const disabledLinkClass = "cursor-not-allowed opacity-50";
 const creditLinkClass =
-  "inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "-my-3 inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const AUTHOR_URL = "https://github.com/alexbeldam";
 const REPOSITORY_URL = "https://github.com/alexbeldam/grouphub";
 
@@ -58,7 +58,7 @@ export function Footer({ onOpenAbout, onSuggest }: FooterProps) {
         </a>
       </nav>
       <p className='text-xs text-muted-foreground'>{t("footer.disclaimer")}</p>
-      <p className='flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground'>
+      <p className='flex items-center gap-x-1.5 text-xs text-muted-foreground'>
         <GithubIcon className='size-4 shrink-0' />
         <span>
           <Trans
