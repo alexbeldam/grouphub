@@ -115,6 +115,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_POOLER_HOST: ${{ vars.SUPABASE_POOLER_HOST }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
@@ -126,14 +127,14 @@ jobs:
         run: |
           set -o pipefail
           missing=()
-          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+          for name in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF SUPABASE_POOLER_HOST CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
             if [ -z "${!name}" ]; then missing+=("$name"); fi
           done
           if [ "${#missing[@]}" -gt 0 ]; then
             {
               echo "### Missing Deploy Credentials"
               echo
-              echo "Set these under Settings > Secrets and variables > Actions (\`SUPABASE_PROJECT_REF\` as a variable, the rest as secrets):"
+              echo "Set these under Settings > Secrets and variables > Actions (\`SUPABASE_PROJECT_REF\` and \`SUPABASE_POOLER_HOST\` as variables, the rest as secrets):"
               for name in "${missing[@]}"; do echo "- \`$name\`"; done
             } >> "$GITHUB_STEP_SUMMARY"
             exit 1
@@ -152,20 +153,11 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Link Supabase Project
-        run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF"
-
       - name: Apply Database Migrations
         run: |
           set -o pipefail
-          pooler_file=supabase/.temp/pooler-url
-          if [ ! -s "$pooler_file" ]; then
-            echo "The link step did not record the IPv4 pooler address, and GitHub runners cannot reach the direct database host over IPv6." >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          pooler=$(cat "$pooler_file")
           password=$(node -p 'encodeURIComponent(process.env.SUPABASE_DB_PASSWORD)')
-          pnpm exec supabase db push --remote="${pooler%%@*}:${password}@${pooler#*@}" --include-seed --yes
+          pnpm exec supabase db push --remote="postgresql://postgres.${SUPABASE_PROJECT_REF}:${password}@${SUPABASE_POOLER_HOST}:5432/postgres" --include-seed --yes
           echo "Migrations applied to \`$SUPABASE_PROJECT_REF\`." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Deploy Edge Functions
