@@ -126,7 +126,7 @@
     "comingSoon": "Em breve",
     "fullNotice": "Este grupo atingiu o limite de participantes do WhatsApp. Se houver vaga, avise a gente.",
     "brokenNotice": "O link de convite deste grupo não funciona mais. Se você tem o link novo, envie para a gente.",
-    "tabMessage": "Abrindo o convite do WhatsApp…"
+    "openInvite": "Abrir no WhatsApp"
   },
   "joinError": {
     "generic": "Não foi possível abrir o convite. Tente de novo.",

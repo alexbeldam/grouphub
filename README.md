@@ -83,8 +83,10 @@ pnpm install
 cp .env.example .env
 cp supabase/functions/.env.example supabase/functions/.env
 
-# 3. Start the local Supabase stack, then the dev server
-pnpm exec supabase start
+# 3. Start the local Supabase stack, then the Edge Functions and the dev server
+#    (each in its own terminal)
+pnpm stack:start
+pnpm functions:serve
 pnpm dev
 ```
 
@@ -92,18 +94,20 @@ Fill `VITE_SUPABASE_ANON_KEY` in `.env` with the anon key printed by `pnpm exec 
 
 ### Running and Testing
 
-| Command              | Description                                                               |
-| -------------------- | ------------------------------------------------------------------------- |
-| `pnpm dev`           | Vite dev server                                                           |
-| `pnpm build`         | Production build into `dist/`                                             |
-| `pnpm typecheck`     | `tsc --noEmit` for the app and the Worker                                 |
-| `pnpm test`          | Vitest (client, Edge Functions and Worker tests)                          |
-| `pnpm db:test`       | pgTAP through `supabase test db` (needs Docker and a running local stack) |
-| `pnpm types:gen`     | Regenerate `src/types/database.ts` from the local database                |
-| `pnpm types:check`   | Fail if `src/types/database.ts` is out of sync with the migrations        |
-| `pnpm db:seed:dev`   | Load mock listings into the local database (development only)             |
-| `pnpm format`        | Prettier, write mode (`pnpm format:check` only verifies)                  |
-| `pnpm worker:deploy` | `wrangler deploy` for the keep-alive Worker (run by the deploy workflow)  |
+| Command                | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `pnpm dev`             | Vite dev server                                                           |
+| `pnpm build`           | Production build into `dist/`                                             |
+| `pnpm stack:start`     | Start the local Supabase stack (needs Docker); `pnpm stack:stop` stops it |
+| `pnpm functions:serve` | Serve the Edge Functions locally with `supabase/functions/.env`           |
+| `pnpm typecheck`       | `tsc --noEmit` for the app and the Worker                                 |
+| `pnpm test`            | Vitest (client, Edge Functions and Worker tests)                          |
+| `pnpm db:test`         | pgTAP through `supabase test db` (needs Docker and a running local stack) |
+| `pnpm types:gen`       | Regenerate `src/types/database.ts` from the local database                |
+| `pnpm types:check`     | Fail if `src/types/database.ts` is out of sync with the migrations        |
+| `pnpm db:seed:dev`     | Load mock listings into the local database (development only)             |
+| `pnpm format`          | Prettier, write mode (`pnpm format:check` only verifies)                  |
+| `pnpm worker:deploy`   | `wrangler deploy` for the keep-alive Worker (run by the deploy workflow)  |
 
 The repository is a pnpm workspace: the app at the root and `workers/keepalive`. `supabase/` is not a pnpm package.
 
