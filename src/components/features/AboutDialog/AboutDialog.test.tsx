@@ -122,7 +122,7 @@ describe("AboutDialog content", () => {
     expect(within(dialog).getByRole("heading", { name: "Privacidade" })).toBeInTheDocument();
     expect(dialog).toHaveTextContent(/número de WhatsApp/);
     expect(dialog).toHaveTextContent(/hash/);
-    expect(dialog).toHaveTextContent(/Só os administradores do hub/);
+    expect(dialog).toHaveTextContent(/Só os administradores do UFMGrupos/);
     expect(dialog).toHaveTextContent(/apagados de forma permanente/);
   });
 

@@ -7,7 +7,7 @@ const linkTextClass = `${INNER_RING_TARGET} rounded-sm underline underline-offse
 const creditLinkClass =
   "relative rounded-sm font-medium text-foreground underline underline-offset-4 before:absolute before:inset-x-0 before:-inset-y-[14.5px] before:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 const AUTHOR_URL = "https://github.com/alexbeldam";
-const REPOSITORY_URL = "https://github.com/alexbeldam/grouphub";
+const REPOSITORY_URL = "https://github.com/alexbeldam/ufmgrupos";
 
 interface FooterProps {
   onOpenAbout: () => void;

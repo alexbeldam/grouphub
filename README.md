@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/favicon.svg" width="100" alt="GroupHub Logo">
+  <img src="public/favicon.svg" width="100" alt="UFMGrupos Logo">
 </p>
 
-<h1 align="center"><strong>GroupHub 🎓</strong></h1>
+<h1 align="center"><strong>UFMGrupos 🎓</strong></h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
@@ -31,16 +31,16 @@
 </p>
 
 <p align="center">
-  <a href="https://alexbeldam.github.io/grouphub/">📱 Visit the site</a>
+  <a href="https://alexbeldam.github.io/ufmgrupos/">📱 Visit the site</a>
 </p>
 
 <br/>
 
 <h2 id="about-the-project">📖 About the Project</h2>
 
-**GroupHub** is a mobile-first public directory of university WhatsApp groups and channels, run by an independent group of students. Visitors browse and search listings by category, join a group or follow a channel, suggest new listings, and report ones that are broken or inappropriate. A small admin area lets the maintainers review suggestions and reports.
+**UFMGrupos** is a mobile-first public directory of university WhatsApp groups and channels, run by an independent group of students. Visitors browse and search listings by category, join a group or follow a channel, suggest new listings, and report ones that are broken or inappropriate. A small admin area lets the maintainers review suggestions and reports.
 
-> **Disclaimer:** GroupHub is an independent, student-run project. It is not affiliated with, sponsored by, endorsed by, or in any way officially connected to the Universidade Federal de Minas Gerais (UFMG) or any other university. It is also not affiliated with WhatsApp or Meta. All names and trademarks belong to their respective owners, and the groups and channels listed are created and managed by their own admins.
+> **Disclaimer:** UFMGrupos is an independent, student-run project. It is not affiliated with, sponsored by, endorsed by, or in any way officially connected to the Universidade Federal de Minas Gerais (UFMG) or any other university. It is also not affiliated with WhatsApp or Meta. All names and trademarks belong to their respective owners, and the groups and channels listed are created and managed by their own admins.
 
 <h2 id="how-it-works">🧠 How It Works</h2>
 
@@ -75,8 +75,8 @@ Our stack uses the **`pnpm`** package manager and the **Supabase CLI** for the l
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/alexbeldam/grouphub.git
-cd grouphub
+git clone https://github.com/alexbeldam/ufmgrupos.git
+cd ufmgrupos
 
 # 2. Install dependencies and create the local env files
 pnpm install

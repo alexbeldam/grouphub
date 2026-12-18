@@ -3,7 +3,7 @@ import type { PersistedClient, Persister } from "@tanstack/react-query-persist-c
 import { GROUPS_QUERY_KEY } from "@/services/groups";
 import { isGroupList } from "@/utils/isGroupList";
 
-export const GROUPS_CACHE_KEY = "grouphub:groups:v1";
+export const GROUPS_CACHE_KEY = "ufmgrupos:groups:v1";
 
 const WRITE_THROTTLE_MS = 250;
 

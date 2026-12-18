@@ -35,7 +35,7 @@ describe("App routing", () => {
   it("renders the directory at the root route", async () => {
     renderAt("/");
 
-    expect(screen.getByRole("heading", { name: "GroupHub" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "UFMGrupos" })).toBeInTheDocument();
     await waitFor(() =>
       expect(
         screen.getByRole("heading", { name: "Ainda não há grupos por aqui" }),
@@ -82,7 +82,7 @@ describe("App routing", () => {
     });
 
     renderAt("/");
-    await screen.findByRole("heading", { name: "GroupHub" });
+    await screen.findByRole("heading", { name: "UFMGrupos" });
 
     expect(adminLoaded).not.toHaveBeenCalled();
     vi.doUnmock("@/pages/Admin/Admin");

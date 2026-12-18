@@ -12,7 +12,7 @@ function twoDigits(value: number): string {
 
 export function exportFileName(date: Date): string {
   const day = `${date.getFullYear()}-${twoDigits(date.getMonth() + 1)}-${twoDigits(date.getDate())}`;
-  return `grouphub-export-${day}.json`;
+  return `ufmgrupos-export-${day}.json`;
 }
 
 export function buildExportPayload(

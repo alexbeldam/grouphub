@@ -30,17 +30,17 @@ function renderWithTheme(ui: ReactElement) {
 }
 
 describe("PageHeader", () => {
-  it("renders a single h1 named GroupHub", () => {
+  it("renders a single h1 named UFMGrupos", () => {
     renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1, name: "GroupHub" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "UFMGrupos" })).toBeInTheDocument();
   });
 
-  it("colors only the Hub part of the wordmark with the primary token", () => {
+  it("colors only the M of the wordmark with the primary token", () => {
     renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
-    expect(screen.getByText("Hub")).toHaveClass("text-primary");
+    expect(screen.getByText("M")).toHaveClass("text-primary");
     expect(screen.getByRole("heading", { level: 1 })).not.toHaveClass("text-primary");
   });
 

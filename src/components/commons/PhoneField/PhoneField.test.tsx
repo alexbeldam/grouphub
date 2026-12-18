@@ -106,7 +106,7 @@ describe("PhoneField", () => {
   it("states who can see the number and opens the privacy text from Privacidade", async () => {
     render(<PhoneField id='p' value='' onChange={vi.fn()} />);
 
-    expect(screen.getByText(/Só visível para admins do hub/)).toBeInTheDocument();
+    expect(screen.getByText(/Só visível para admins do UFMGrupos/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Privacidade" }));
 
     expect(screen.getByText(/versão embaralhada \(hash\) do seu IP/)).toBeInTheDocument();

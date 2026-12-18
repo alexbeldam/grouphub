@@ -432,13 +432,13 @@ describe("export", () => {
     await user.click(await screen.findByRole("button", { name: "Exportar grupos" }));
 
     await waitFor(() => expect(mocks.downloadJson).toHaveBeenCalledTimes(1));
-    expect(mocks.downloadJson).toHaveBeenCalledWith("grouphub-export-2026-12-18.json", {
+    expect(mocks.downloadJson).toHaveBeenCalledWith("ufmgrupos-export-2026-12-18.json", {
       exported_at: new Date(2026, 11, 18, 10, 0).toISOString(),
       categories: snapshot.categories,
       groups: snapshot.groups,
     });
     expect(
-      await screen.findByText("Arquivo grouphub-export-2026-12-18.json baixado."),
+      await screen.findByText("Arquivo ufmgrupos-export-2026-12-18.json baixado."),
     ).toBeInTheDocument();
   });
 

@@ -85,7 +85,7 @@ describe("DirectoryHost header", () => {
     const header = screen.getByRole("banner");
 
     expect(header).not.toHaveClass("sticky");
-    expect(header).toContainElement(screen.getByRole("heading", { level: 1, name: "GroupHub" }));
+    expect(header).toContainElement(screen.getByRole("heading", { level: 1, name: "UFMGrupos" }));
     expect(screen.getByRole("main")).not.toContainElement(header);
     expect(header.compareDocumentPosition(searchbox())).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

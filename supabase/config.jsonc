@@ -1,6 +1,6 @@
 {
   "$schema": "https://supabase.com/schemas/config/v1.json",
-  "project_id": "grouphub",
+  "project_id": "ufmgrupos",
   "api": {
     "enabled": true,
     "port": 54321,

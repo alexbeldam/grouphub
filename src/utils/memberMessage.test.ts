@@ -4,7 +4,7 @@ import { siteAddress, whatsappShareUrl } from "./memberMessage";
 describe("siteAddress", () => {
   it.each([
     ["https://hub.example", "/", "https://hub.example/"],
-    ["https://user.github.io", "/grouphub/", "https://user.github.io/grouphub/"],
+    ["https://user.github.io", "/ufmgrupos/", "https://user.github.io/ufmgrupos/"],
   ])("joins %s and base %s without a route", (origin, base, expected) => {
     expect(siteAddress(origin, base)).toBe(expected);
   });

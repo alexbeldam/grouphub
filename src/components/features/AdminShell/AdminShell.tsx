@@ -60,7 +60,8 @@ export function AdminShell({ children, onSignOut, onSessionExpired }: AdminShell
       <header className='sticky top-0 z-10 flex min-h-14 items-center border-b border-border bg-background pr-1 pl-4 md:pr-3 md:pl-6'>
         <p className='min-w-0 flex-1 truncate text-lg font-semibold'>
           {t("app.nameStart")}
-          <span className='text-primary'>{t("app.nameAccent")}</span>{" "}
+          <span className='text-primary'>{t("app.nameAccent")}</span>
+          {t("app.nameEnd")}{" "}
           <span className='text-sm font-medium text-muted-foreground'>{t("admin.suffix")}</span>
         </p>
         <Button asChild variant='ghost' className='size-11'>
