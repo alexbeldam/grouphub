@@ -53,7 +53,8 @@ export function AdminLogin({ expired, onSignIn }: AdminLoginProps) {
       </div>
       <p className='mt-6 text-2xl font-bold'>
         {t("app.nameStart")}
-        <span className='text-primary'>{t("app.nameAccent")}</span>{" "}
+        <span className='text-primary'>{t("app.nameAccent")}</span>
+        {t("app.nameEnd")}{" "}
         <span className='text-sm font-medium text-muted-foreground'>{t("admin.suffix")}</span>
       </p>
       <form

@@ -1,5 +1,5 @@
 {
-  "name": "grouphub",
+  "name": "ufmgrupos",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -19,7 +19,7 @@
     "types:gen": "node scripts/dbTypes.mjs write",
     "types:check": "node scripts/dbTypes.mjs check",
     "db:seed:check": "node scripts/seedCheck.mjs",
-    "db:seed:dev": "docker exec -i supabase_db_grouphub psql -U postgres -v ON_ERROR_STOP=1 < supabase/dev/mock-data.sql",
+    "db:seed:dev": "docker exec -i supabase_db_ufmgrupos psql -U postgres -v ON_ERROR_STOP=1 < supabase/dev/mock-data.sql",
     "worker:deploy": "pnpm --filter keepalive deploy:worker",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

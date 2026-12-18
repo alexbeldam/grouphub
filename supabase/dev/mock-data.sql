@@ -10,7 +10,7 @@ select
   category.id,
   mock.name,
   mock.description,
-  coalesce(mock.invite_code, left(md5('grouphub-mock-' || mock.name), 22)),
+  coalesce(mock.invite_code, left(md5('ufmgrupos-mock-' || mock.name), 22)),
   mock.status,
   mock.is_official,
   now() - make_interval(days => mock.days_ago)
@@ -140,7 +140,7 @@ select
   mock.description,
   case
     when mock.suggestion_type = 'existing_group'
-      then coalesce(mock.invite_code, left(md5('grouphub-mock-submission-' || mock.group_name), 22))
+      then coalesce(mock.invite_code, left(md5('ufmgrupos-mock-submission-' || mock.group_name), 22))
   end,
   mock.suggestion_type = 'existing_group',
   mock.contact_whatsapp,
@@ -169,7 +169,7 @@ from (
     ('channel', 'Doações e comunidade', null, 'existing_group', 'Canal Doações Campus', null, '+5541977665544', 100, 'Canal_Longo-Quarenta_Caracteres-Teste002'),
     ('group', null, 'Esportes', 'existing_group', 'Corrida no Campus', 'Grupo de corrida com treinos abertos duas vezes por semana.', '+5511944332211', 40, null),
     ('channel', null, 'Cultura e arte', 'existing_group', 'Mostra de Cinema Universitário', 'Canal com a programação da mostra de cinema e debates com diretores.', '+5531933221100', 150, null),
-    ('group', 'Moradia', null, 'existing_group', 'Repúblicas Duplicado', 'Sugestão cujo convite já está listado no diretório.', '+5511955443322', 60, left(md5('grouphub-mock-Repúblicas e Vagas'), 22)),
+    ('group', 'Moradia', null, 'existing_group', 'Repúblicas Duplicado', 'Sugestão cujo convite já está listado no diretório.', '+5511955443322', 60, left(md5('ufmgrupos-mock-Repúblicas e Vagas'), 22)),
     ('group', 'Caronas e transporte', null, 'existing_group', 'Caronas Interior', 'Caronas entre o campus e cidades do interior.', '+5519988001122', 120, 'Zyxwvutsrq9876543210Zyxwvutsrq98765'),
     ('group', null, 'TI', 'existing_group', 'Comunidade Dev Universitária', 'Troca de projetos, vagas e eventos para quem programa.', '+5511933004455', 200, null),
     ('group', 'Estágios, freelances e serviços', null, 'group_idea', 'Estágio em Engenharia', 'Um grupo para divulgar vagas de estágio específicas para engenharia civil e mecânica.', null, 5, null),

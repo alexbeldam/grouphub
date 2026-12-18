@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseClient } from "@/services/supabase";
 import type { Database } from "@/types/database";
 
-export const ADMIN_STORAGE_KEY = "grouphub-admin-auth";
+export const ADMIN_STORAGE_KEY = "ufmgrupos-admin-auth";
 
 let adminClient: SupabaseClient<Database> | null = null;
 

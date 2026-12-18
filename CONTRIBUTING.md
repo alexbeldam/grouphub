@@ -1,4 +1,4 @@
-# Contributing to GroupHub
+# Contributing to UFMGrupos
 
 Thanks for considering a contribution! A few things to know before you dive in.
 

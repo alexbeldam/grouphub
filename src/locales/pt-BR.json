@@ -1,7 +1,8 @@
 {
   "app": {
-    "nameStart": "Group",
-    "nameAccent": "Hub"
+    "nameStart": "UF",
+    "nameAccent": "M",
+    "nameEnd": "Grupos"
   },
   "header": {
     "subtitle": "Grupos e canais de WhatsApp da UFMG, reunidos por estudantes num só lugar.",
@@ -17,7 +18,7 @@
     "description": "Sobre o projeto, aviso legal, regras da comunidade e privacidade.",
     "close": "Fechar",
     "aboutHeading": "Sobre",
-    "aboutBody": "O GroupHub é mantido por um grupo independente de estudantes para facilitar a busca por grupos e canais de WhatsApp ativos.",
+    "aboutBody": "O UFMGrupos é mantido por um grupo independente de estudantes para facilitar a busca por grupos e canais de WhatsApp ativos.",
     "disclaimerHeading": "Aviso",
     "disclaimerBody": "Este é um projeto não oficial, feito por estudantes, sem vínculo, patrocínio ou aprovação da Universidade Federal de Minas Gerais (UFMG). Também não é afiliado à Meta nem ao WhatsApp. Os grupos e canais de terceiros são moderados de forma independente pelos seus administradores.",
     "editorialHeading": "Critério editorial",
@@ -31,7 +32,7 @@
       "noFalse": "Não faça denúncias falsas nem envios automáticos."
     },
     "privacyHeading": "Privacidade",
-    "privacyBody": "Quando você envia uma sugestão ou denúncia, coletamos os dados do grupo informado, seu número de WhatsApp, com o seu consentimento registrado para ser contatado(a), e uma versão embaralhada (hash) do seu IP, usada só para controle de abuso. Só os administradores do hub têm acesso a esses dados, e eles são apagados de forma permanente assim que o pedido é tratado.",
+    "privacyBody": "Quando você envia uma sugestão ou denúncia, coletamos os dados do grupo informado, seu número de WhatsApp, com o seu consentimento registrado para ser contatado(a), e uma versão embaralhada (hash) do seu IP, usada só para controle de abuso. Só os administradores do UFMGrupos têm acesso a esses dados, e eles são apagados de forma permanente assim que o pedido é tratado.",
     "privacyContact": "Para pedir a exclusão antes disso, escreva para"
   },
   "directory": {
@@ -86,8 +87,8 @@
       "link_broken": "O convite expirou. Você pode enviar um link novo."
     },
     "ownership": {
-      "official": "Criado e moderado pela equipe do GroupHub.",
-      "thirdParty": "Administrado por pessoas de fora do hub e listado como recurso da comunidade."
+      "official": "Criado e moderado pela equipe do UFMGrupos.",
+      "thirdParty": "Administrado por pessoas de fora do UFMGrupos e listado como recurso da comunidade."
     },
     "channel": "Transmissão de mão única do WhatsApp. Você segue para receber novidades e não tem limite de membros."
   },
@@ -483,9 +484,9 @@
     "country": "País: {{name}} {{dial}}",
     "searchCountry": "Buscar país",
     "noCountry": "Nenhum país encontrado.",
-    "visibleToAdmins": "Só visível para admins do hub.",
+    "visibleToAdmins": "Só visível para admins do UFMGrupos.",
     "privacy": "Privacidade",
-    "consent": "Concordo em ser contatado(a) pela equipe do GroupHub neste número sobre este pedido.",
+    "consent": "Concordo em ser contatado(a) pela equipe do UFMGrupos neste número sobre este pedido.",
     "invalid": "Digite um número de WhatsApp completo e válido.",
     "consentRequired": "Marque o consentimento para enviar o número.",
     "landline": "Este número parece ser de telefone fixo. Informe o celular que tem WhatsApp, com o 9 (ex.: 31 9XXXX-XXXX).",
@@ -498,8 +499,8 @@
     "admin": {
       "notice": "Para manter a lista confiável, o envio é feito por quem administra. Não é o admin? Volte e escolha “Sou membro”.",
       "phoneLabel": "Seu WhatsApp (contato do admin)",
-      "declaration_group": "Declaro que sou administrador deste grupo, que concordo que ele seja listado no GroupHub e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
-      "declaration_channel": "Declaro que sou administrador deste canal, que concordo que ele seja listado no GroupHub e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
+      "declaration_group": "Declaro que sou administrador deste grupo, que concordo que ele seja listado no UFMGrupos e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
+      "declaration_channel": "Declaro que sou administrador deste canal, que concordo que ele seja listado no UFMGrupos e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
       "declarationRequired": "Marque a declaração para enviar.",
       "submit": "Enviar para análise"
     },
@@ -548,11 +549,11 @@
     }
   },
   "member": {
-    "message": "Oi! Sabia que dá para listar o nosso grupo no GroupHub, o diretório de grupos e canais de WhatsApp da UFMG feito por estudantes? Só o admin consegue enviar. Acesse {{url}}, toque em Sugerir um grupo e escolha Sou admin. É grátis e leva um minuto.",
+    "message": "Oi! Sabia que dá para listar o nosso grupo no UFMGrupos, o diretório de grupos e canais de WhatsApp da UFMG feito por estudantes? Só o admin consegue enviar. Acesse {{url}}, toque em Sugerir um grupo e escolha Sou admin. É grátis e leva um minuto.",
     "messageLabel": "Mensagem para o admin",
     "copy": "Copiar mensagem",
     "share": "Compartilhar no WhatsApp",
-    "footnote": "Nada é enviado ao GroupHub neste passo. Você escolhe quem recebe a mensagem.",
+    "footnote": "Nada é enviado ao UFMGrupos neste passo. Você escolhe quem recebe a mensagem.",
     "copied": "Mensagem copiada.",
     "copyFallback": "Texto selecionado. Copie manualmente."
   },

@@ -18,6 +18,7 @@ export function PageHeader({ onOpenAbout, onSuggest }: PageHeaderProps) {
           <h1 className='mr-auto text-xl font-semibold whitespace-nowrap'>
             {t("app.nameStart")}
             <span className='text-primary'>{t("app.nameAccent")}</span>
+            {t("app.nameEnd")}
           </h1>
           <Button
             type='button'

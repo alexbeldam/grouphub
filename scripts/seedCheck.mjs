@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-const container = "supabase_db_grouphub";
+const container = "supabase_db_ufmgrupos";
 const seed = readFileSync("supabase/seed.sql", "utf8");
 const snapshot = "select name, slug, sort_order from public.categories order by sort_order, name;";
 

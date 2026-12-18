@@ -4,7 +4,7 @@ import { makeGroupRow } from "@/utils/testFactories";
 
 describe("exportFileName", () => {
   it("uses the local calendar date", () => {
-    expect(exportFileName(new Date(2026, 11, 5, 23, 59))).toBe("grouphub-export-2026-12-05.json");
+    expect(exportFileName(new Date(2026, 11, 5, 23, 59))).toBe("ufmgrupos-export-2026-12-05.json");
   });
 });
 

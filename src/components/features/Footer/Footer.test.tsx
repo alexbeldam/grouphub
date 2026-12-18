@@ -98,7 +98,7 @@ describe("Footer", () => {
 
     const link = screen.getByRole("link", { name: "GitHub" });
 
-    expect(link).toHaveAttribute("href", "https://github.com/alexbeldam/grouphub");
+    expect(link).toHaveAttribute("href", "https://github.com/alexbeldam/ufmgrupos");
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(link).toHaveClass("before:absolute", "before:-inset-y-[14.5px]");

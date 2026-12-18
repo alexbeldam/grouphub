@@ -7,7 +7,7 @@ import { ConsentField } from "@/components/commons/ConsentField/ConsentField";
 import type { ContactPair } from "@/utils/formRules";
 import "@/i18n";
 
-const CONSENT_LABEL = /Concordo em ser contatado\(a\) pela equipe do GroupHub/;
+const CONSENT_LABEL = /Concordo em ser contatado\(a\) pela equipe do UFMGrupos/;
 
 interface HarnessProps {
   onValue?: (pair: ContactPair) => void;
