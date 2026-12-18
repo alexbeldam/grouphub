@@ -33,7 +33,7 @@ export function GroupCard({ group, now, onSelect }: GroupCardProps) {
         className='relative min-h-16 w-full rounded-lg px-3 py-2.5 text-left transition-colors duration-150 hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:bg-secondary'
       >
         <span className='flex items-start gap-2'>
-          <span className='min-w-0 flex-1 text-[15px] leading-5 font-medium break-words text-pretty text-foreground'>
+          <span className='min-w-0 flex-1 text-[15px] leading-5 font-medium wrap-break-word text-pretty text-foreground'>
             {group.name}
           </span>
           {group.is_official && (

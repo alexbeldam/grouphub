@@ -1,4 +1,5 @@
 import { Turnstile as TurnstileWidget, type TurnstileInstance } from "@marsidev/react-turnstile";
+import { useTurnstileSiteKey } from "@/hooks/turnstileSiteKey";
 import { useImperativeHandle, useRef, type Ref } from "react";
 
 export interface TurnstileHandle {
@@ -17,6 +18,7 @@ interface TurnstileProps {
 }
 
 export function Turnstile({ ref }: TurnstileProps) {
+  const siteKey = useTurnstileSiteKey();
   const widgetRef = useRef<TurnstileInstance>(null);
   const readyToken = useRef<string | null>(null);
   const phase = useRef<WidgetPhase>("solving");
@@ -65,7 +67,7 @@ export function Turnstile({ ref }: TurnstileProps) {
   return (
     <TurnstileWidget
       ref={widgetRef}
-      siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+      siteKey={siteKey}
       options={{ appearance: "interaction-only", responseField: false }}
       onSuccess={handleSolved}
       onExpire={() => {

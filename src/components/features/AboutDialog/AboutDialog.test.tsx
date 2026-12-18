@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 import { AboutDialog } from "@/components/features/AboutDialog/AboutDialog";
 import ptBR from "@/locales/pt-BR.json";
+import { expectRingOnVisibleShape } from "@/test/focusRing";
 import "@/i18n";
 
 function stubViewport(isWide: boolean) {
@@ -134,14 +135,13 @@ describe("AboutDialog content", () => {
     );
   });
 
-  it("keeps the focus ring visible on the contact link", () => {
+  it("draws the focus ring around the contact address, not its 44px box", () => {
     renderDialog();
 
     const link = screen.getByRole("link", { name: "contact@example.test" });
 
-    expect(link).toHaveClass("focus-visible:outline-2");
-    expect(link).not.toHaveClass("outline-none");
-    expect(link).not.toHaveClass("outline-hidden");
+    expect(link).toHaveClass("min-h-11");
+    expectRingOnVisibleShape(link);
   });
 
   it("renders as a bottom sheet below 640px with the same content", () => {

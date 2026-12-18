@@ -1,6 +1,6 @@
 # Style guide
 
-Visual and interaction specs for the public directory and every public MVP surface (FR-1.2 to FR-1.13, FR-2, FR-3). Admin has its own pass. Theme tokens live in `src/index.css`. Dark mode is the default, light mode is complete. Use semantic tokens only, never hex values in components. Tone is institutional-friendly: plain pt-BR, no emoji, restrained red.
+Visual and interaction specs for the public directory and every public MVP surface (FR-1.2 to FR-1.13, FR-2, FR-3). The admin dashboard is specified in the Admin part at the end. Theme tokens live in `src/index.css`. Dark mode is the default, light mode is complete. Use semantic tokens only, never hex values in components. Tone is institutional-friendly: plain pt-BR, no emoji, restrained red.
 
 ## Tokens
 
@@ -181,7 +181,7 @@ Focus-visible on every variant: 2px `ring` outline, 2px offset. There is no dest
 
 ## Feedback surfaces
 
-- Join failure: a danger notice directly above the primary button, `mb-2` (8px gap), `role="alert"`, `rounded-lg border border-status-danger/40 bg-status-danger/10 p-3 text-[13px] text-foreground`, `TriangleAlert` 16px in `status-danger`. No button inside it. After a failure the primary button reads "Tentar de novo" with `RotateCcw` (there is no second retry button) and returns to "Entrar no grupo" or "Seguir canal" on the next attempt. During the retry the notice stays (so the button does not move under the finger) and the button shows its Loading state ("Abrindo…"). The notice changes only when the result arrives. Messages per reason: generic "Não foi possível abrir o convite. Tente de novo."; Turnstile "Não conseguimos confirmar que você é uma pessoa. Recarregue a página e tente de novo."; rate limit "Muitas tentativas seguidas. Espere um minuto e tente de novo."; network "Sem conexão. Verifique a internet e tente de novo."; not available "Este grupo não está mais disponível. Atualize a lista para ver o estado atual." (no retry: the primary stays disabled with its normal label).
+- Join failure: a danger notice directly above the primary button, `mb-2` (8px gap), `role="alert"`, `rounded-lg border border-status-danger/40 bg-status-danger/10 p-3 text-[13px] text-foreground`, `TriangleAlert` 16px in `status-danger`. No button inside it. After a failure the primary button reads "Tentar de novo" with `RotateCcw` (there is no second retry button) and returns to "Entrar no grupo" or "Seguir canal" on the next attempt. During the retry the notice stays (so the button does not move under the finger) and the button shows its Loading state ("Abrindo…"). The notice changes only when the result arrives. Messages per reason: generic "Não foi possível abrir o convite. Tente de novo."; Turnstile "Não conseguimos confirmar que você é uma pessoa. Recarregue a página e tente de novo."; rate limit "Muitas tentativas seguidas. Tente de novo mais tarde."; network "Sem conexão. Verifique a internet e tente de novo."; not available "Este grupo não está mais disponível. Atualize a lista para ver o estado atual." (no retry: the primary stays disabled with its normal label).
 - Form-level error (submit fails): the same danger notice at the top of the form, `role="alert"`, with the specific message for the code. Field errors: `text-[13px] leading-[18px] text-status-danger`, `TriangleAlert` 16px, directly under the field, linked with `aria-describedby`, and the field gets `aria-invalid` and `border-status-danger`. Errors show on blur after the first touch and update while typing; on submit all fields validate, focus moves to the first invalid field, and a summary notice "Corrija os campos destacados e envie de novo." appears at the top of the form in an `aria-live` region.
 - Neutral form note: neutral notice (`bg-muted`, `role="note"`) for the admin notice, the false-report line and the pinned group chip.
 - Notices (full, link broken, stale): `rounded-lg border p-3 text-[13px]`, icon 16px, `role="note"` or `role="status"`. Stale uses the neutral variant (`bg-muted border-border`, `Info` in `text-muted-foreground`): "Os dados podem estar desatualizados. Não foi possível atualizar a lista agora."
@@ -191,7 +191,7 @@ Focus-visible on every variant: 2px `ring` outline, 2px offset. There is no dest
 
 ## Footer
 
-Static, at the end of the page, `border-t border-border px-4 pt-5 pb-7`. Links "Sobre e regras", "Sugerir um grupo", "Pedir atualização ou remoção", "Admin" (stacked below 640px, one row with `gap-6` from 640px): 44px high, `text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground`. Below, `text-xs` line: "Projeto independente de estudantes, sem vínculo com a UFMG."
+Static, at the end of the page, `border-t border-border px-4 pt-5 pb-7`. Links "Sobre e regras", "Sugerir um grupo", "Pedir atualização ou remoção" (stacked below 640px, one row with `gap-6` from 640px): 44px high, `text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground`. Below, `text-xs` line: "Projeto independente de estudantes, sem vínculo com a UFMG."
 
 ## Modal container (Suggest, Report, About)
 
@@ -267,6 +267,7 @@ Keys the MVP surfaces add to `src/locales/pt-BR.json`, grouped by area. Text is 
 | `tips`    | `legend`, `infoLabel`, `status.*`, `ownership.*`, `channel`                                                                                                                                                          |
 | `about`   | `title`, `about.*`, `disclaimer.*`, `rules.*`, `privacy.*`, `close`                                                                                                                                                  |
 | `footer`  | `suggest`                                                                                                                                                                                                            |
+| `admin`   | `login.*`, `shell.*`, `tabs.*`, `submissions.*`, `reports.*`, `undo.*`, `confirm.*`, `groups.*`, `editor.*`, `categories.*`, `errors.*`, `empty.*` |
 | `errors`  | `formSummary`, one key per code in TR-1.4 (`alreadyListed`, `alreadySubmitted`, `rateLimited`, `turnstileFailed`, `invalidPayload`, `wrongLinkType`, `groupStatusChanged`, `network`) plus `generic` as the fallback |
 
 ## Focus and motion
@@ -320,3 +321,151 @@ Keys the MVP surfaces add to `src/locales/pt-BR.json`, grouped by area. Text is 
 ## Sample pt-BR copy
 
 Ativo, Lotado, Link quebrado, Novo, Canal, Nosso, Nossos, De terceiros, Somente ativos, Grupos, Canais, Limpar filtros, Expandir tudo, Recolher tudo, Sobre e regras, Buscar grupos e canais, Limpar busca, Fechar, Categoria, Atualizado em, Entrar no grupo, Seguir canal, Abrindo…, Tentar de novo, Informar um problema, Avisar que não está mais lotado, Enviar novo link, Sugerir um grupo, Sugerir grupo, Sugerir, Voltar, Sou admin, Avise o admin, Copiar mensagem, Compartilhar no WhatsApp, Enviar para análise, Enviar ideia, Enviando…, Recebemos o seu pedido.
+
+# Admin
+
+Specs for `/admin` (FR-4.1 to FR-4.7, TR-1.3, TR-1.6, TR-4.8, TR-4.9). Everything above applies unless this part overrides it. No new token exists: admin uses the existing semantic tokens only. Design at 360px first (328px content), then 768px and 960px.
+
+## Admin conventions
+
+- **Container:** the page is a flex column with a fixed `h-dvh`: top bar, content (`overflow-y-auto`), bottom tab bar. Content padding is `p-4` below 768px and `p-6` from 768px. Lists are one column below 768px and two columns (`grid-cols-2 gap-3 items-start`) from 768px and three (`xl:grid-cols-3`) from 1280px. The admin container fills the window width; it has no max width.
+- **No tables.** Every list is a stack of cards. Phone numbers never wrap (`whitespace-nowrap`), names wrap (`break-words text-pretty`), invite codes wrap anywhere (`break-all`), categories truncate on one line. Nothing scrolls sideways at 360px except the filter pill bar.
+- **Danger outline button** (new variant of Button, built from existing tokens): `border-status-danger text-status-danger`, hover `bg-status-danger/10`, pressed `bg-status-danger/18 scale-[.98]`, disabled `opacity-50`, focus ring as every button. It is the only destructive style. A destructive button is always separated from the primary action by `mt-1 border-t border-border` plus `gap-2`, and it opens an AlertDialog where FR-4.6 requires one.
+- **Switch** (shadcn `switch`): the whole row is the target, `min-h-11`, label `text-sm font-medium` plus an optional `text-[13px] text-muted-foreground` description, the track at the end. Track 44x26, `border-[1.5px] border-border-strong bg-secondary`; checked `bg-primary border-primary`. Thumb 19px, `bg-muted-foreground` off and `bg-primary-foreground` on, and the on thumb carries a `Check` 12px in `text-primary`, so state never relies on color alone. Hover `bg-muted` (off) or darkened 12% (on). Focus-visible: 2px `ring` outline, 2px offset, on the row. Disabled `opacity-50`.
+- **Monospace** is used only for invite codes: `font-mono text-[13px] leading-[18px] bg-muted rounded-md px-1.5 py-0.5 break-all`.
+- **Invite code link:** a code is always a link to its invite so the admin can check it. `a` with `target="_blank" rel="noopener noreferrer"`, `min-h-11 inline-flex items-center gap-2`, the code chip followed by `ExternalLink` 14px, `aria-label` "Testar o link de convite {{code}} (abre em outra aba)". Hover darkens the chip to `bg-secondary`. The URL is built from the stored code and the listing kind: `https://chat.whatsapp.com/<code>` for groups and `https://whatsapp.com/channel/<code>` for channels. Shown only to authenticated admins.
+- **Badges** reuse the public set (Active, Full, Link broken, Channel, Nosso). Two additions: Removido (`b-gone`): `bg-muted text-muted-foreground border-border-strong border-dashed`, `Trash2` 12px; type chips (Grupo existente with `Users`, Ideia de grupo with `Lightbulb`, Grupo with `Users`): the Channel chip recipe.
+- **Refreshing** never replaces the list: previous data stays, and a 2px `bg-ring` bar (35% wide, sliding, 1.1s) sits under the top bar with `role="status"` and `aria-label` "Atualizando". Under `prefers-reduced-motion` the bar is static. There is no skeleton on refresh, only on the first load.
+- **Skeleton:** three `a-card` shaped blocks (22px, 18px, 96px, 44px bars) with the 1.4s shimmer, `aria-busy="true"` on the list.
+
+## Shell
+
+- **Top bar:** `min-h-14 border-b border-border bg-background`, `pl-4 pr-1` (`pl-6 pr-3` from 768px), title `text-lg font-semibold` truncated, then three Ghost icon buttons 44x44, icon 20px: `ExternalLink` (`aria-label` "Abrir o diretório público"), the theme toggle (public spec), `LogOut` (`aria-label` "Sair"). 180px remain for the title at 360px. Sticky, solid.
+- **Bottom tab bar (below 768px):** `h-14` plus the safe-area inset, `border-t border-border bg-card`, four equal tabs, each at least 44px wide and 56px high, icon 20px over a `text-xs font-medium` label, `gap-0.5`: Submissões (`Inbox`), Problemas (`Flag`), Grupos (`List`), Categorias (`Folder`). Inactive `text-muted-foreground`; hover `bg-muted`; pressed `bg-secondary`; focus ring inside the tab (`-outline-offset-4`). Selected: `text-foreground font-semibold` plus a 3px `bg-primary` bar on the top edge (18% inset on each side), so it does not rely on color alone. `aria-current="page"`.
+- **Pending badge:** on the icon's top right, `h-5 min-w-5 rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground`, `ring-2 ring-card` cutout, shows the number and "99+" above 99, absent at zero. The tab `aria-label` carries the count ("Submissões, 7 pendentes").
+- **Tab row (768px and up):** the same tabs become a row under the top bar, `min-h-12 px-3.5 text-sm`, icon 18px beside the label, the badge inline after the label, and the selected marker is a 3px bottom bar.
+- Counts refresh on load, on window focus and every 60 seconds (FR-4.5). The browser tab title does not change.
+- **Toasts** sit bottom center, `bottom-[calc(3.5rem+0.5rem+env(safe-area-inset-bottom))]` below 768px (8px above the tab bar) and `bottom-4` from 768px.
+- The tab labels are "Submissões", "Problemas", "Grupos" and "Categorias". "Problemas" replaces the "Reports" label of FR-4.5, because "denúncia" is reserved for spam and abuse.
+
+## Login (FR-4.1)
+
+- Centered column, `px-4 py-6`: wordmark with a muted "Admin" suffix (`text-sm font-medium text-muted-foreground`), then a card `w-[min(400px,100%)] rounded-lg border border-border bg-card p-5 gap-4`, then a Ghost "Voltar ao diretório" with `ArrowLeft` 20px.
+- Card: title "Entrar no painel" (`text-lg font-semibold`), E-mail input (`type="email"`, `autocomplete="username"`), Senha as a phone-style group: input plus a 44x44 Ghost `Eye` or `EyeOff` toggle (`aria-label` "Mostrar senha" or "Ocultar senha"), full-width Primary "Entrar".
+- **Loading:** fields and button disabled, `aria-busy`, `LoaderCircle` and "Entrando…", typed values kept, button width unchanged.
+- **Failure:** danger notice above the fields, `role="alert"`: "E-mail ou senha incorretos." Values kept. The message is the same whatever the cause.
+- **Restoring session:** only a centered `LoaderCircle` 28px and "Verificando sua sessão…" in `text-muted-foreground`, `role="status"`. The form is not rendered until the session check ends, so it never flashes.
+- **Unauthorized:** the dashed panel with `ShieldAlert` 28px, title "Esta conta não tem acesso", body "Você entrou como {{email}}, mas essa conta não é de administrador. Saia e entre com outra conta.", Primary "Sair" with `LogOut`, Outline "Voltar ao diretório" with `ArrowLeft`.
+
+## Submissions queue (FR-4.3)
+
+Order inside the content: `text-[13px] text-muted-foreground` count line ("{{count}} pedidos pendentes", `aria-live="polite"`), then the card list. Card: `rounded-lg border border-border bg-card p-3 gap-3`, in this order:
+
+1. Chips: type (Grupo existente or Ideia de grupo) and Canal when it is a channel.
+2. Name `text-[15px] leading-5 font-medium` and, beneath it, `Folder` 14px plus the category (`text-[13px] text-muted-foreground`). A category that does not exist yet reads "Nova categoria: {{name}}" in `text-accent-foreground font-medium`.
+3. **Contact block** (when a number exists): `rounded-lg border border-border bg-muted p-3`, label `text-xs font-medium text-muted-foreground` with `User` 14px ("Contato do admin" for `existing_group`, "Contato" for `group_idea`), the number `text-[15px] font-medium tabular-nums`, a row with Outline "Abrir conversa" (`MessageCircle`, 44px, link `https://wa.me/<digits>`) and the "Tentar sem o 9" link (`text-[13px] underline underline-offset-4 text-muted-foreground`, `min-h-11`, shown only for Brazilian mobile numbers, TR-4.8), then, only when the consent flag is recorded, a `text-xs` note with `ShieldCheck` 14px: "Aceitou ser contatado(a) neste número." Without a number the card shows `Info` 14px and "Sem número informado." instead of the block.
+4. Ghost "Ver detalhes" (`ChevronDown` 18px rotating, `aria-expanded`, 44px, left aligned). Folded content, a `dl` in two columns: Descrição, Convite (the invite code link, `existing_group` only) and Enviado em (`Intl.DateTimeFormat('pt-BR')`).
+5. Actions, `gap-2`. `existing_group`: the Nosso switch row (default off, description "Criado e moderado pela equipe"), then full-width Primary "Aprovar" with `Check`. `group_idea`: no Approve. Then `border-t border-border`, then one full-width button: for `existing_group` the Danger outline "Descartar pedido" (`Trash2`), for `group_idea` an Outline (neutral) "Encerrar ideia" (`Check`), because closing an idea can mean discarding it or having handled it already.
+- **Approve** runs the deferred action (see Undo). The `is_official` value is the switch state when Approve is tapped.
+- **Empty:** dashed panel, `Inbox` 28px, title "Nenhum pedido pendente.", body "Quando alguém enviar um grupo ou uma ideia, o pedido aparece aqui." The tab badge is absent.
+- **Loading** and **refreshing:** see Admin conventions.
+
+## Problems queue (FR-4.4)
+
+Grouped by target group. The group sections flow in CSS columns (one column below 768px, two from 768px, three from 1280px, `gap-4`, each section `break-inside-avoid`), so a tall group only pushes down its own column, and the report cards of one group stack inside it. Order reads down each column. Count line "{{reports}} relatos em {{groups}} grupos". Each group is a `section` with a header (`gap-1.5 px-0.5`): name `text-[15px] font-semibold` and its status badge on one row, then kind (Grupo chip or Canal chip) and `Folder` category. Below it, one card per report (card recipe above), in this order:
+
+1. Chips: reason (see table) and, only for a takedown request, the claim chip "Declarou ser admin" (`ShieldCheck`). Other reasons carry no claim, since the reporter can be a member, an admin or someone who could not open the link. The claim is unverified information, never styled as a confirmation.
+2. Invite links, on every report so the admin can check at once: when `new_invite_code` exists, label `text-xs font-medium text-muted-foreground` "Novo código de convite" and its invite code link; always, the label "Código atual" and the group's current invite code link.
+3. Free text (abuse details, takedown reason) `text-[13px] leading-[18px]`.
+4. Contact block (same as above, label "Contato", consent note when recorded).
+5. `text-xs text-muted-foreground` "Enviada em {{date}}".
+6. Actions, `gap-2`. A suggested Primary action when the reason has one, then `border-t border-border`, then Danger outline buttons.
+
+| Reason chip (icon)                                  | Actions shown                                                                                                                                                                                                            |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| O link não funciona, with code (`Link2Off`)         | Primary "Aplicar novo link" (`Link`). Outline "Marcar como link quebrado" (`Link2Off`) only when the group is not already Link broken. Danger outline "Descartar relato".                                                |
+| O link não funciona, no code                        | Primary "Marcar como link quebrado" when the group is not already broken. When it is, a `text-xs` note with `Info`: "O grupo já está como Link quebrado." and only "Descartar relato".                                   |
+| Grupo lotado (`CircleAlert`), groups only           | Primary "Marcar como lotado" (`CircleAlert`), Danger outline "Descartar relato". Channels never receive this reason.                                                                                                     |
+| Não está mais lotado (`CircleCheck`)                | Primary "Marcar como ativo" (`CircleCheck`), Danger outline "Descartar relato".                                                                                                                                          |
+| Spam ou abuso (`Flag`)                              | Danger outline "Remover grupo da lista" (`Trash2`, opens the soft delete AlertDialog) and Danger outline "Descartar denúncia" (`X`).                                                                                     |
+| Pedido de remoção (`Trash2`)                        | Danger outline "Remover grupo da lista" and Danger outline "Descartar relato".                                                                                                                                           |
+
+"Remover grupo da lista" reads "Remover canal da lista" for channels. "Denúncia" is used only for spam and abuse. Only valid targets are ever rendered, and `full` is never a target for a channel.
+
+- **Empty:** dashed panel, `Flag` 28px, "Nenhum problema pendente.", body "Links quebrados, grupos lotados, abusos e pedidos de remoção aparecem aqui."
+
+## Undo and confirmation (FR-4.6)
+
+- **Deferred actions** (Aprovar, Aplicar novo link, Marcar como ativo, lotado ou link quebrado): the card leaves the list at once, with no placeholder or ghost row, and a toast starts. The server call is sent when the 8 seconds end. Undo restores the card at its original position. Leaving `/admin` sends every pending action immediately.
+- **Undo toast:** the public toast surface (`bg-popover text-popover-foreground border border-border-strong rounded-lg`, `w-[min(356px,100%)] min-h-13`, `pl-3.5 pr-1`), `CircleCheck` 18px in `status-success`, message `text-sm` ("Aprovado.", "Novo link aplicado.", "Marcado como ativo.", "Marcado como lotado.", "Marcado como link quebrado."), the remaining seconds (`text-[13px] tabular-nums text-muted-foreground`, "8s" down to "1s", updated each second, not announced), and a "Desfazer" button: `min-h-11 px-3 rounded-md font-semibold text-accent-foreground`, hover `bg-accent`. A 3px `bg-ring` bar along the bottom edge empties in 8s linearly. Under `prefers-reduced-motion` the bar is hidden and the number alone shows the countdown. `role="status"`.
+- **Stack:** toasts stack in a column, `gap-2`, newest at the bottom, each with its own countdown. At most 3 are shown; older ones collapse into a chip above them (`rounded-full border border-border-strong bg-popover px-2.5 py-1 text-xs font-medium`, "+{{count}} ação pendente").
+- **Plain toasts** (saved, exported, removed) use the same surface without seconds, Undo or bar and dismiss after 4s.
+- **AlertDialog** (shadcn), centered at every width, `w-[min(400px,100%)] rounded-lg border border-border-strong bg-card p-5 gap-4`, title `text-lg font-semibold`, description `text-sm text-muted-foreground`. Actions stack below 640px with Cancelar first (Outline, initial focus) and the confirm Primary second; from 640px they sit in a row, end aligned, Cancelar then confirm. Cancelar is always the first and easiest target.
+- **Confirmations:** discard a submission "Descartar este pedido?" / "O pedido e o número de WhatsApp dele serão apagados para sempre." / "Descartar". Close an idea "Encerrar esta ideia?" / "A ideia e o número de WhatsApp dela serão apagados para sempre." / "Encerrar". Discard a report "Descartar este relato?" / "O relato e o número de WhatsApp dele serão apagados para sempre." / "Descartar" (spam or abuse: "Descartar esta denúncia?" / "A denúncia e o número de WhatsApp dela serão apagados para sempre."). Soft delete "Remover este grupo da lista pública?" / "Você poderá reativá-lo depois." / "Remover" (also shown when saving the editor with status Removido). Delete a category "Excluir esta categoria?" / "Nenhum grupo ou pedido usa esta categoria." / "Excluir".
+
+## Groups manager (FR-4.2, FR-4.7)
+
+- **Sticky region** (`sticky top-0 z-5 bg-background`, solid, padding as the page): a row with the search (public search spec, placeholder "Buscar grupos e canais") and a Primary icon button 44x44, `Plus`, `aria-label` "Novo grupo ou canal"; below it the filter pill bar (public spec: snap scroll, edge fade, no arrow buttons on touch). Pills in order, with 1px separators: Todos, Ativos, Lotados, Link quebrado, Removidos | Grupos, Canais | Nossos. Lotados is hidden while Canais is selected.
+- **Result row:** count (`aria-live="polite"`, "{{count}} grupos e canais") and Ghost "Exportar grupos" (`Download`, 44px). While exporting it is disabled with `aria-busy`, `LoaderCircle` and "Exportando…", same width. Success toast: "Arquivo grouphub-export-{{date}}.json baixado." Failure: danger notice above the list, `role="alert"`, "Não foi possível exportar. Tente de novo." with the button reading "Tentar de novo".
+- **Group card** (a button, `min-h-18 rounded-lg border border-border bg-card p-3 gap-2`, hover `bg-muted`, pressed `bg-secondary`, focus ring): line 1 name (`text-[15px] font-medium`, two lines clamp) and the status badge; line 2 chips (Canal, Nosso) and the category in `text-[13px] text-muted-foreground` truncated; `ChevronRight` 20px at the end. A Removido card uses `border-dashed border-border-strong` and the Removido badge, never opacity alone.
+- **Empty search:** dashed panel with `Search` 28px, "Nenhum grupo encontrado", body "Tente outros termos ou limpe os filtros.", Accent "Limpar filtros".
+
+### Editor and create flow
+
+- Drawer below 640px and Dialog from 640px (public modal container, `max-h-[94%]`). Header: title ("Editar grupo", "Editar canal", "Novo grupo ou canal") and Close 44x44. The body scrolls; the action row is sticky at the bottom (`border-t border-border bg-card p-3 gap-2`, Cancelar Outline and Salvar Primary, both `flex-1`), so it stays above the keyboard.
+- Fields in order: Tipo (on create, the Grupo / Canal segmented control of the Suggest form, built on shadcn `toggle-group`; on edit, a read-only chip and the hint "O tipo não pode ser alterado."), Nome (counter x/100), Descrição (counter x/300), Categoria (creatable combobox of the Suggest form), "Link ou código de convite" (hint "Cole o link completo ou só o código. Só o código é guardado.", and an Outline "Abrir link" with `ExternalLink` below it, disabled while the field is empty), the Nosso switch, Status (shadcn `Select` trigger styled like the combobox trigger).
+- Status options: Ativo, Lotado, Link quebrado, Removido. For channels Lotado is not rendered, with the hint "Canais não têm a opção Lotado." beside the open list.
+- Saving applies at once, closes the editor and shows "Grupo salvo." Saving with status Removido first opens the soft delete AlertDialog. Create submits "Criar" and then shows the same toast.
+
+## Categories manager (FR-4.2)
+
+- Count line "{{count}} categorias", then a card list. Each card: row 1 the name (`text-[15px] font-semibold`, truncated) and a count badge (`h-5 min-w-6 rounded-full bg-secondary px-[7px] text-xs font-medium tabular-nums text-muted-foreground`, `aria-label` "{{count}} grupos"); row 2 four Outline icon buttons 44x44, icon 18px: `ArrowUp` ("Subir {{name}}") and `ArrowDown` ("Descer {{name}}") at the start, `Pencil` ("Renomear {{name}}") and `Trash2` ("Excluir {{name}}", danger outline) at the end after a flexible spacer. The first category has Subir disabled and the last has Descer disabled (native `disabled`, `opacity-50`).
+- **In use:** a `text-xs` note with `Info` 14px under the name, "Em uso por {{groups}} grupos e {{submissions}} pedido. Não pode ser excluída.", always visible, and Excluir is `aria-disabled="true"` with `opacity-50` and no action. The message is visible without tapping.
+- **Rename inline:** the card turns into a form: label "Nome da categoria", the input (focused), and a row with Outline "Cancelar" and Primary "Salvar" (`Check`), both 44px, end aligned. Enter saves and Escape cancels. `CATEGORY_EXISTS`: field error under the input, `role="alert"`, input `border-status-danger` and `aria-invalid`, "Já existe uma categoria com esse nome." The typed text stays.
+- Delete opens the AlertDialog above. Reordering applies at once and the moved row keeps focus on the pressed button.
+
+## Admin error and empty states
+
+- **RPC failure:** the item stays in place (a deferred action that fails returns its card to its position) and the card gets a danger notice at its top, `role="alert"`, with the readable message by code: generic "Não foi possível concluir. O item continua na fila. Tente de novo.", `INVITE_CODE_IN_USE` "Este código de convite já está em uso por outro grupo.", `CATEGORY_EXISTS` as above. Approve works again.
+- **NOT_FOUND** (another admin handled it): the card is replaced by a neutral notice (`bg-muted`, `Info`, `role="status"`) "Este pedido já foi tratado por outra pessoa. A fila foi atualizada." with a Ghost "OK" 44px that removes it.
+- **Network error on first load:** the full-page error panel (`WifiOff` 28px, `role="alert"`), title "Não foi possível carregar a fila", body "Verifique sua conexão e tente de novo.", Primary "Tentar de novo".
+- **Stale** (refresh fails while data is shown): the neutral notice above the list, "Os dados podem estar desatualizados. Não foi possível atualizar a fila agora."
+- Unknown codes fall back to the generic message, as everywhere.
+
+## Admin measured contrast
+
+| Pair                                                                | Dark  | Light |
+| ------------------------------------------------------------------- | ----- | ----- |
+| `primary-foreground` on `primary` (tab count, Primary button)        | 5.88  | 5.88  |
+| `muted-foreground` on `card` (inactive tab, notes)                   | 7.52  | 6.70  |
+| `foreground` on `card` (selected tab)                                | 16.26 | 17.89 |
+| `primary` on `card` (tab marker, switch on, 3:1)                     | 3.01  | 5.88  |
+| `status-danger` on `card` (danger outline text and border)           | 6.13  | 6.42  |
+| `status-danger` on danger outline hover (10% over `card`)            | 5.40  | 5.33  |
+| `border-strong` on `card` (switch track off, 3:1)                    | 3.37  | 3.65  |
+| `accent-foreground` on `popover` (Desfazer)                          | 7.72  | 7.95  |
+| `ring` on `popover` (countdown bar, 3:1)                             | 5.67  | 5.88  |
+| `status-success` on `popover` (toast icon, 3:1)                      | 10.17 | 7.13  |
+| `muted-foreground` on `muted` (contact block labels, Removido badge) | 6.65  | 5.89  |
+
+## Admin icons (Lucide)
+
+| Purpose                           | Icon                                | Size  |
+| --------------------------------- | ----------------------------------- | ----- |
+| Tabs                              | `Inbox`, `Flag`, `List`, `Folder`   | 20, 18 in the row |
+| Public site, sign out             | `ExternalLink`, `LogOut`            | 20    |
+| Show or hide password             | `Eye`, `EyeOff`                     | 20    |
+| Contact, claim                    | `MessageCircle`, `User`, `ShieldCheck` | 16, 14 |
+| Unauthorized                      | `ShieldAlert`                       | 28    |
+| Approve, close idea, save         | `Check`                             | 16    |
+| Discard, remove, delete           | `Trash2`, `X`                       | 16, 18 |
+| Apply new link, invite link       | `Link`, `ExternalLink`              | 16, 14 |
+| Link broken, full, not full       | `Link2Off`, `CircleAlert`, `CircleCheck` | 16 |
+| Spam or abuse                     | `Flag`                              | 12    |
+| Details                           | `ChevronDown`                       | 18    |
+| Move, rename                      | `ArrowUp`, `ArrowDown`, `Pencil`    | 18    |
+| Export                            | `Download`                          | 16    |
+| New group                         | `Plus`                              | 16    |
+| Empty queues                      | `Inbox`, `Flag`                     | 28    |
+| Nosso                             | `BadgeCheck`                        | 12    |
+| Removido                          | `Trash2`                            | 12    |

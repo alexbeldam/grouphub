@@ -1,6 +1,5 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { format, resolveConfig } from "prettier";
 
 const TYPES_PATH = "src/types/database.ts";
 const mode = process.argv[2];
@@ -22,8 +21,7 @@ if (generation.status !== 0) {
   process.exit(1);
 }
 
-const options = await resolveConfig(TYPES_PATH);
-const generated = await format(generation.stdout, { ...options, filepath: TYPES_PATH });
+const generated = generation.stdout;
 
 if (mode === "write") {
   writeFileSync(TYPES_PATH, generated);

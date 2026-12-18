@@ -1,22 +1,28 @@
-import { useTheme } from "next-themes";
 import { useEffect } from "react";
 
+function syncThemeColorMeta() {
+  const meta = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
+  if (!meta) {
+    return;
+  }
+
+  const background = getComputedStyle(document.documentElement)
+    .getPropertyValue("--background")
+    .trim();
+  if (!background) {
+    return;
+  }
+
+  meta.content = background;
+}
+
 export function useThemeColorMeta() {
-  const { resolvedTheme } = useTheme();
-
   useEffect(() => {
-    const meta = document.querySelector<HTMLMetaElement>("meta[name='theme-color']");
-    if (!meta) {
-      return;
-    }
+    syncThemeColorMeta();
 
-    const background = getComputedStyle(document.documentElement)
-      .getPropertyValue("--background")
-      .trim();
-    if (!background) {
-      return;
-    }
+    const observer = new MutationObserver(syncThemeColorMeta);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-    meta.content = background;
-  }, [resolvedTheme]);
+    return () => observer.disconnect();
+  }, []);
 }

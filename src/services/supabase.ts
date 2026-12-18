@@ -1,12 +1,17 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 
+type AuthOptions = NonNullable<Parameters<typeof createClient>[2]>["auth"];
+
 export interface SupabaseEnv {
   url: string | undefined;
   anonKey: string | undefined;
 }
 
-export function createSupabaseClient({ url, anonKey }: SupabaseEnv): SupabaseClient<Database> {
+export function createSupabaseClient(
+  { url, anonKey }: SupabaseEnv,
+  auth: AuthOptions = { persistSession: false },
+): SupabaseClient<Database> {
   if (!url) {
     throw new Error("Missing VITE_SUPABASE_URL. Copy .env.example to .env.local and fill it in.");
   }
@@ -18,7 +23,7 @@ export function createSupabaseClient({ url, anonKey }: SupabaseEnv): SupabaseCli
   }
 
   return createClient<Database>(url, anonKey, {
-    auth: { persistSession: false },
+    auth,
   });
 }
 

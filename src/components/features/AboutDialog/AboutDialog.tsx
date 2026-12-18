@@ -1,37 +1,14 @@
 import { X } from "lucide-react";
-import type { ComponentProps, ComponentType, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerTitle,
-} from "@/components/ui/drawer";
-import { useMediaQuery } from "@/hooks/mediaQuery";
-import { useRestoreFocus } from "@/hooks/restoreFocus";
+  ResponsiveModal,
+  type ModalParts,
+} from "@/components/features/ResponsiveModal/ResponsiveModal";
+import { INNER_RING_CONTROL, INNER_RING_TARGET } from "@/utils/focusRing";
 
 interface AboutDialogProps {
   open: boolean;
   onClose: () => void;
-}
-
-interface ChildrenProps {
-  children: ReactNode;
-}
-
-interface AboutParts {
-  Title: ComponentType<ChildrenProps>;
-  Description: ComponentType<ChildrenProps>;
-  Close: ComponentType<ChildrenProps>;
 }
 
 const RULE_KEYS = [
@@ -42,39 +19,10 @@ const RULE_KEYS = [
   "noFalse",
 ] as const;
 
-const TITLE_CLASS = "text-lg leading-6.5 font-semibold text-foreground";
 const HEADING_CLASS = "text-sm font-semibold text-foreground";
 const TEXT_CLASS = "max-w-prose text-sm leading-5.25 text-foreground";
 
-function CloseButton(props: ComponentProps<"button">) {
-  return <Button type='button' variant='ghost' className='size-11 shrink-0' {...props} />;
-}
-
-const DIALOG_PARTS: AboutParts = {
-  Title: ({ children }) => <DialogTitle className={TITLE_CLASS}>{children}</DialogTitle>,
-  Description: ({ children }) => (
-    <DialogDescription className='sr-only'>{children}</DialogDescription>
-  ),
-  Close: ({ children }) => (
-    <DialogClose asChild>
-      <CloseButton>{children}</CloseButton>
-    </DialogClose>
-  ),
-};
-
-const DRAWER_PARTS: AboutParts = {
-  Title: ({ children }) => <DrawerTitle className={TITLE_CLASS}>{children}</DrawerTitle>,
-  Description: ({ children }) => (
-    <DrawerDescription className='sr-only'>{children}</DrawerDescription>
-  ),
-  Close: ({ children }) => (
-    <DrawerClose asChild>
-      <CloseButton>{children}</CloseButton>
-    </DrawerClose>
-  ),
-};
-
-function AboutBody({ parts }: { parts: AboutParts }) {
+function AboutBody({ parts }: { parts: ModalParts }) {
   const { Title, Description, Close } = parts;
   const { t } = useTranslation();
   const contactEmail = import.meta.env.VITE_CONTACT_EMAIL;
@@ -88,7 +36,7 @@ function AboutBody({ parts }: { parts: AboutParts }) {
           <span className='sr-only'>{t("about.close")}</span>
         </Close>
       </div>
-      <Description>{t("about.description")}</Description>
+      <Description className='sr-only'>{t("about.description")}</Description>
 
       <section className='space-y-1.5'>
         <h3 className={HEADING_CLASS}>{t("about.aboutHeading")}</h3>
@@ -123,9 +71,11 @@ function AboutBody({ parts }: { parts: AboutParts }) {
           {t("about.privacyContact")}{" "}
           <a
             href={`mailto:${contactEmail}`}
-            className='inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
+            className={`${INNER_RING_CONTROL} inline-flex min-h-11 items-center`}
           >
-            {contactEmail}
+            <span className={`${INNER_RING_TARGET} rounded-sm underline underline-offset-4`}>
+              {contactEmail}
+            </span>
           </a>
           .
         </p>
@@ -135,33 +85,15 @@ function AboutBody({ parts }: { parts: AboutParts }) {
 }
 
 export function AboutDialog({ open, onClose }: AboutDialogProps) {
-  const isWide = useMediaQuery("(min-width: 640px)");
-  const focusHandlers = useRestoreFocus();
   const onOpenChange = (next: boolean) => {
     if (!next) {
       onClose();
     }
   };
 
-  if (isWide) {
-    return (
-      <Dialog open={open} onOpenChange={onOpenChange}>
-        <DialogContent
-          showCloseButton={false}
-          className='flex max-h-[calc(100dvh-2rem)] flex-col gap-0 rounded-2xl border border-border bg-card p-0 sm:max-w-120'
-          {...focusHandlers}
-        >
-          <AboutBody parts={DIALOG_PARTS} />
-        </DialogContent>
-      </Dialog>
-    );
-  }
-
   return (
-    <Drawer open={open} onOpenChange={onOpenChange}>
-      <DrawerContent className='max-h-[88%] border-border bg-card' {...focusHandlers}>
-        <AboutBody parts={DRAWER_PARTS} />
-      </DrawerContent>
-    </Drawer>
+    <ResponsiveModal open={open} onOpenChange={onOpenChange}>
+      {(parts) => <AboutBody parts={parts} />}
+    </ResponsiveModal>
   );
 }

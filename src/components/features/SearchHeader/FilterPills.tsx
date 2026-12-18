@@ -1,6 +1,7 @@
 import { Check, ChevronLeft, ChevronRight, RotateCcw } from "lucide-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { LegendButton } from "@/components/features/LegendButton/LegendButton";
 import { Button } from "@/components/ui/button";
 import { useScrollEdges } from "@/hooks/scrollEdges";
 import { cn } from "@/utils/cn";
@@ -65,7 +66,7 @@ function ScrollControl({ side, label, onPress }: ScrollControlProps) {
       aria-label={label}
       onClick={onPress}
       className={cn(
-        "pointer-events-none absolute top-1/2 z-10 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-card text-foreground opacity-0 shadow-md transition-opacity group-hover/bar:pointer-events-auto group-hover/bar:opacity-100 group-has-focus-visible/bar:pointer-events-auto group-has-focus-visible/bar:opacity-100 hover:bg-muted active:bg-secondary motion-reduce:transition-none",
+        "pointer-events-none absolute top-1/2 z-10 flex size-8 before:absolute before:-inset-1.5 before:content-[''] -translate-y-1/2 items-center justify-center rounded-full border border-border-strong bg-card text-foreground opacity-0 shadow-md transition-opacity group-hover/bar:pointer-events-auto group-hover/bar:opacity-100 group-has-focus-visible/bar:pointer-events-auto group-has-focus-visible/bar:opacity-100 hover:bg-muted active:bg-secondary motion-reduce:transition-none",
         side === "start" ? "left-0" : "right-0",
       )}
     >
@@ -98,93 +99,108 @@ export function FilterPills({
     scrollerRef.current?.scrollBy({ left: direction * SCROLL_STEP_PX });
 
   return (
-    <div data-start={canScrollStart} data-end={canScrollEnd} className='group/bar relative'>
-      {canScrollStart && (
-        <ScrollControl
-          side='start'
-          label={t("filters.scrollStart")}
-          onPress={() => scrollByStep(-1)}
-        />
-      )}
+    <div className='flex items-center'>
       <div
-        ref={scrollerRef}
-        className='-mx-4 flex snap-x snap-mandatory scroll-px-4 scroll-smooth items-center gap-2 overflow-x-auto px-4 [--fade-end:0px] [--fade-start:0px] [mask-image:linear-gradient(to_right,transparent_0,black_var(--fade-start),black_calc(100%-var(--fade-end)),transparent_100%)] scrollbar-none group-data-[end=true]/bar:[--fade-end:20px] group-data-[start=true]/bar:[--fade-start:20px] motion-reduce:scroll-auto md:-mx-6 md:scroll-px-6 md:px-6 [&::-webkit-scrollbar]:hidden'
+        data-start={canScrollStart}
+        data-end={canScrollEnd}
+        className='group/bar relative min-w-0 flex-1'
       >
-        <div role='group' aria-label={t("filters.kind.label")} className='flex items-center gap-2'>
-          <Pill
-            label={t("filters.kind.group")}
-            selected={filters.kind === "group"}
-            disabled={disabled}
-            onPress={() => onToggleKind("group")}
+        {canScrollStart && (
+          <ScrollControl
+            side='start'
+            label={t("filters.scrollStart")}
+            onPress={() => scrollByStep(-1)}
           />
-          <Pill
-            label={t("filters.kind.channel")}
-            selected={filters.kind === "channel"}
-            disabled={disabled}
-            onPress={() => onToggleKind("channel")}
-          />
-        </div>
-        <Separator />
+        )}
         <div
-          role='group'
-          aria-label={t("filters.availability.label")}
-          className='flex items-center gap-2'
+          ref={scrollerRef}
+          className='-ml-4 flex snap-x snap-mandatory scroll-pl-4 scroll-smooth items-center gap-2 overflow-x-auto pl-4 [--fade-end:0px] [--fade-start:0px] [mask-image:linear-gradient(to_right,transparent_0,black_var(--fade-start),black_calc(100%-var(--fade-end)),transparent_100%)] scrollbar-none group-data-[end=true]/bar:[--fade-end:20px] group-data-[start=true]/bar:[--fade-start:20px] motion-reduce:scroll-auto md:-ml-6 md:scroll-pl-6 md:pl-6 [&::-webkit-scrollbar]:hidden'
         >
-          <Pill
-            label={t("filters.availability.active")}
-            selected={filters.availability === "active"}
-            disabled={disabled}
-            onPress={() => onToggleAvailability("active")}
-          />
-          {showFull && (
-            <Pill
-              label={t("filters.availability.full")}
-              selected={filters.availability === "full"}
-              disabled={disabled}
-              onPress={() => onToggleAvailability("full")}
-            />
-          )}
-          <Pill
-            label={t("filters.availability.link_broken")}
-            selected={filters.availability === "link_broken"}
-            disabled={disabled}
-            onPress={() => onToggleAvailability("link_broken")}
-          />
-        </div>
-        <Separator />
-        <div
-          role='group'
-          aria-label={t("filters.ownership.label")}
-          className='flex items-center gap-2'
-        >
-          <Pill
-            label={t("filters.ownership.official")}
-            selected={filters.ownership === "official"}
-            disabled={disabled}
-            onPress={() => onToggleOwnership("official")}
-          />
-          <Pill
-            label={t("filters.ownership.community")}
-            selected={filters.ownership === "community"}
-            disabled={disabled}
-            onPress={() => onToggleOwnership("community")}
-          />
-        </div>
-        {isFiltering && (
-          <Button
-            type='button'
-            variant='accent'
-            onClick={onReset}
-            className='h-11 shrink-0 gap-2 px-3.5'
+          <div
+            role='group'
+            aria-label={t("filters.kind.label")}
+            className='flex items-center gap-2'
           >
-            <RotateCcw size={16} aria-hidden='true' />
-            {t("filters.reset")}
-          </Button>
+            <Pill
+              label={t("filters.kind.group")}
+              selected={filters.kind === "group"}
+              disabled={disabled}
+              onPress={() => onToggleKind("group")}
+            />
+            <Pill
+              label={t("filters.kind.channel")}
+              selected={filters.kind === "channel"}
+              disabled={disabled}
+              onPress={() => onToggleKind("channel")}
+            />
+          </div>
+          <Separator />
+          <div
+            role='group'
+            aria-label={t("filters.availability.label")}
+            className='flex items-center gap-2'
+          >
+            <Pill
+              label={t("filters.availability.active")}
+              selected={filters.availability === "active"}
+              disabled={disabled}
+              onPress={() => onToggleAvailability("active")}
+            />
+            {showFull && (
+              <Pill
+                label={t("filters.availability.full")}
+                selected={filters.availability === "full"}
+                disabled={disabled}
+                onPress={() => onToggleAvailability("full")}
+              />
+            )}
+            <Pill
+              label={t("filters.availability.link_broken")}
+              selected={filters.availability === "link_broken"}
+              disabled={disabled}
+              onPress={() => onToggleAvailability("link_broken")}
+            />
+          </div>
+          <Separator />
+          <div
+            role='group'
+            aria-label={t("filters.ownership.label")}
+            className='flex items-center gap-2'
+          >
+            <Pill
+              label={t("filters.ownership.official")}
+              selected={filters.ownership === "official"}
+              disabled={disabled}
+              onPress={() => onToggleOwnership("official")}
+            />
+            <Pill
+              label={t("filters.ownership.community")}
+              selected={filters.ownership === "community"}
+              disabled={disabled}
+              onPress={() => onToggleOwnership("community")}
+            />
+          </div>
+          {isFiltering && (
+            <Button
+              type='button'
+              variant='accent'
+              onClick={onReset}
+              className='h-11 shrink-0 gap-2 px-3.5'
+            >
+              <RotateCcw size={16} aria-hidden='true' />
+              {t("filters.reset")}
+            </Button>
+          )}
+        </div>
+        {canScrollEnd && (
+          <ScrollControl
+            side='end'
+            label={t("filters.scrollEnd")}
+            onPress={() => scrollByStep(1)}
+          />
         )}
       </div>
-      {canScrollEnd && (
-        <ScrollControl side='end' label={t("filters.scrollEnd")} onPress={() => scrollByStep(1)} />
-      )}
+      {!disabled && <LegendButton />}
     </div>
   );
 }

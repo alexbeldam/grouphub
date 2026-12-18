@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import { ThemeProvider, useTheme } from "next-themes";
 import { act } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -50,7 +50,7 @@ describe("useThemeColorMeta", () => {
     expect(themeColorMeta()).toHaveAttribute("content", DARK_BACKGROUND);
   });
 
-  it("follows the theme when it changes", () => {
+  it("follows the theme when it changes", async () => {
     render(
       <ThemeProvider attribute='class' defaultTheme='dark' enableSystem={false}>
         <Probe />
@@ -62,7 +62,34 @@ describe("useThemeColorMeta", () => {
       setTheme("light");
     });
 
-    expect(themeColorMeta()).toHaveAttribute("content", LIGHT_BACKGROUND);
+    await waitFor(() => {
+      expect(themeColorMeta()).toHaveAttribute("content", LIGHT_BACKGROUND);
+    });
+  });
+
+  it("reads the background after the theme class has been applied", async () => {
+    const observer = new MutationObserver(() => {
+      const background = document.documentElement.classList.contains("light")
+        ? LIGHT_BACKGROUND
+        : DARK_BACKGROUND;
+      document.documentElement.style.setProperty("--background", background);
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    render(
+      <ThemeProvider attribute='class' defaultTheme='dark' enableSystem={false}>
+        <Probe />
+      </ThemeProvider>,
+    );
+
+    act(() => {
+      setTheme("light");
+    });
+
+    await waitFor(() => {
+      expect(themeColorMeta()).toHaveAttribute("content", LIGHT_BACKGROUND);
+    });
+    observer.disconnect();
   });
 
   it("leaves the page alone when there is no theme-color meta", () => {

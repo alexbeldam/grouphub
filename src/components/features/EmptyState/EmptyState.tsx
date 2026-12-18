@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 
 interface EmptyStateProps {
-  onSuggest?: () => void;
+  onSuggest: () => void;
 }
 
 export function EmptyState({ onSuggest }: EmptyStateProps) {
@@ -17,13 +17,11 @@ export function EmptyState({ onSuggest }: EmptyStateProps) {
       <Button
         type='button'
         variant='secondary'
-        disabled={!onSuggest}
         onClick={onSuggest}
         className='h-11 gap-2 px-4.5 font-semibold'
       >
         <Plus size={16} aria-hidden='true' />
         {t("empty.suggest")}
-        {!onSuggest && <span className='font-normal'>({t("empty.comingSoon")})</span>}
       </Button>
     </div>
   );

@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react";
 import { createRef, useImperativeHandle, type Ref } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TurnstileSiteKeyContext } from "@/hooks/turnstileSiteKey";
 import { Turnstile, type TurnstileHandle } from "@/components/features/Turnstile/Turnstile";
 
 interface WidgetProps {
@@ -35,9 +36,13 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-function renderTurnstile() {
+function renderTurnstile(siteKey?: string) {
   const ref = createRef<TurnstileHandle>();
-  render(<Turnstile ref={ref} />);
+  render(
+    <TurnstileSiteKeyContext.Provider value={siteKey ?? null}>
+      <Turnstile ref={ref} />
+    </TurnstileSiteKeyContext.Provider>,
+  );
   return ref;
 }
 
@@ -50,6 +55,12 @@ describe("Turnstile", () => {
     expect(widget.props?.siteKey).toBe("site-key");
     expect(widget.props?.options?.execution).toBeUndefined();
     expect(widget.props?.options?.appearance).toBe("interaction-only");
+  });
+
+  it("renders the widget with an site key provided by context instead of the configured one", () => {
+    renderTurnstile("override-key");
+
+    expect(widget.props?.siteKey).toBe("override-key");
   });
 
   it("hands out a token solved before the request without waiting", async () => {

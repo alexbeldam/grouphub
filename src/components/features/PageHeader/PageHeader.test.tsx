@@ -31,21 +31,21 @@ function renderWithTheme(ui: ReactElement) {
 
 describe("PageHeader", () => {
   it("renders a single h1 named GroupHub", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(screen.getByRole("heading", { level: 1, name: "GroupHub" })).toBeInTheDocument();
   });
 
   it("colors only the Hub part of the wordmark with the primary token", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     expect(screen.getByText("Hub")).toHaveClass("text-primary");
     expect(screen.getByRole("heading", { level: 1 })).not.toHaveClass("text-primary");
   });
 
   it("offers an About button that is labeled and a 44px target", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     const button = screen.getByRole("button", { name: "Sobre e regras" });
 
@@ -61,8 +61,9 @@ describe("PageHeader", () => {
   it("calls onOpenAbout on click and on keyboard activation", async () => {
     const user = userEvent.setup();
     const onOpenAbout = vi.fn();
-    renderWithTheme(<PageHeader onOpenAbout={onOpenAbout} />);
+    renderWithTheme(<PageHeader onOpenAbout={onOpenAbout} onSuggest={vi.fn()} />);
 
+    await user.tab();
     await user.tab();
     await user.tab();
     const button = screen.getByRole("button", { name: "Sobre e regras" });
@@ -76,7 +77,7 @@ describe("PageHeader", () => {
   });
 
   it("renders the mission subtitle from the locale clamped to two lines", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     const subtitle = screen.getByText(ptBR.header.subtitle);
 
@@ -130,6 +131,16 @@ describe("PageHeader Suggest entry", () => {
     expect(short).toHaveClass("hidden", "@max-[350px]:inline");
   });
 
+  it("drops the label to an icon below 300px and lets the actions wrap instead of overflowing", () => {
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
+
+    const short = screen.getByText("Sugerir", { selector: "span" });
+    const row = screen.getByRole("heading", { level: 1 }).parentElement;
+
+    expect(short).toHaveClass("@max-[300px]:hidden");
+    expect(row).toHaveClass("flex-wrap");
+  });
+
   it("calls onSuggest when activated", async () => {
     const user = userEvent.setup();
     const onSuggest = vi.fn();
@@ -139,20 +150,11 @@ describe("PageHeader Suggest entry", () => {
 
     expect(onSuggest).toHaveBeenCalledTimes(1);
   });
-
-  it("disables the pill and says it is coming soon while no handler exists", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
-
-    const button = screen.getByRole("button", { name: /Sugerir grupo/ });
-
-    expect(button).toBeDisabled();
-    expect(button).toHaveTextContent("Em breve");
-  });
 });
 
 describe("PageHeader focus ring", () => {
   it("keeps the focus ring visible on the About button", () => {
-    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} />);
+    renderWithTheme(<PageHeader onOpenAbout={vi.fn()} onSuggest={vi.fn()} />);
 
     const button = screen.getByRole("button", { name: "Sobre e regras" });
 

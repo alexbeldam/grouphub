@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { ApiError } from "./error-codes.ts";
 import {
   assertAdminClaim,
+  brazilianNumberIssue,
   isE164,
   isUuid,
   optionalText,
@@ -182,5 +183,63 @@ describe("assertAdminClaim", () => {
 
   it.each([false, undefined, "true", 1])("rejects %s on the named field", (value) => {
     expect(invalidFieldOf(() => assertAdminClaim({ flag: value }, "flag"))).toBe("flag");
+  });
+});
+
+describe("brazilianNumberIssue", () => {
+  it.each(["+553133334444", "+552133334444", "+555133334444"])(
+    "flags %s as a landline",
+    (value) => {
+      expect(brazilianNumberIssue(value)).toBe("landline");
+    },
+  );
+
+  it.each(["+553199998888", "+556199998888", "+559999998888"])(
+    "flags %s as a mobile missing the 9",
+    (value) => {
+      expect(brazilianNumberIssue(value)).toBe("missingNinth");
+    },
+  );
+
+  it.each(["+5531999998888", "+5511912345678", "+14155552671", "+351912345678", "+5531"])(
+    "accepts %s",
+    (value) => {
+      expect(brazilianNumberIssue(value)).toBeNull();
+    },
+  );
+});
+
+function rejectionOf(action: () => unknown): ApiError {
+  try {
+    action();
+  } catch (error) {
+    return error as ApiError;
+  }
+  throw new Error("expected a rejection");
+}
+
+describe("readContactChoice Brazilian numbers", () => {
+  it("rejects a landline with its own code on the phone field", () => {
+    const error = rejectionOf(() =>
+      readContactChoice(
+        { contact_whatsapp: "+553133334444", is_contact_consented: true },
+        { required: false },
+      ),
+    );
+
+    expect(error.code).toBe("LANDLINE_NUMBER");
+    expect(error.field).toBe("contact_whatsapp");
+  });
+
+  it("rejects a mobile missing the 9 with its own code on the phone field", () => {
+    const error = rejectionOf(() =>
+      readContactChoice(
+        { contact_whatsapp: "+553199998888", is_contact_consented: true },
+        { required: true },
+      ),
+    );
+
+    expect(error.code).toBe("MISSING_NINTH_DIGIT");
+    expect(error.field).toBe("contact_whatsapp");
   });
 });

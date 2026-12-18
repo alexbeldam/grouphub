@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useImperativeHandle, useState, type Ref } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GroupDetail } from "@/components/features/GroupDetail/GroupDetail";
+import ptBR from "@/locales/pt-BR.json";
 import type { InviteResult } from "@/services/invite";
 import type { Group } from "@/types/domain";
 import { makeGroup } from "@/utils/testFactories";
@@ -56,9 +57,11 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-function renderDetail(group: Group | null, onClose = vi.fn()) {
-  const view = render(<GroupDetail group={group} now={NOW} onClose={onClose} />);
-  return { onClose, ...view };
+function renderDetail(group: Group | null, onClose = vi.fn(), onReport = vi.fn()) {
+  const view = render(
+    <GroupDetail group={group} now={NOW} onClose={onClose} onReport={onReport} />,
+  );
+  return { onClose, onReport, ...view };
 }
 
 const joinButton = (name: RegExp = /Entrar no grupo|Seguir canal|Abrindo/) =>
@@ -153,7 +156,12 @@ describe("GroupDetail content", () => {
           <button type='button' onClick={() => setOpen(true)}>
             abrir
           </button>
-          <GroupDetail group={open ? makeGroup() : null} now={NOW} onClose={() => setOpen(false)} />
+          <GroupDetail
+            group={open ? makeGroup() : null}
+            now={NOW}
+            onClose={() => setOpen(false)}
+            onReport={vi.fn()}
+          />
         </>
       );
     }
@@ -183,7 +191,7 @@ describe("GroupDetail status variants", () => {
     expect(screen.getByRole("note")).toHaveTextContent(
       "Este grupo atingiu o limite de participantes do WhatsApp. Se houver vaga, avise a gente.",
     );
-    expect(screen.getByRole("button", { name: /Avisar que não está mais lotado/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Avisar que não está mais lotado/ })).toBeEnabled();
   });
 
   it("disables Join and offers a new link submission when the link is broken", () => {
@@ -193,15 +201,48 @@ describe("GroupDetail status variants", () => {
     expect(screen.getByRole("note")).toHaveTextContent(
       "O link de convite deste grupo não funciona mais. Se você tem o link novo, envie para a gente.",
     );
-    expect(screen.getByRole("button", { name: /Enviar novo link/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Enviar novo link/ })).toBeEnabled();
   });
 
-  it("shows the report entry point as coming soon", () => {
-    renderDetail(makeGroup());
+  it("opens the report flow bound to the group from the report button", async () => {
+    const user = userEvent.setup();
+    const group = makeGroup();
+    const { onReport, onClose } = renderDetail(group);
 
-    const report = screen.getByRole("button", { name: /Informar um problema/ });
-    expect(report).toBeDisabled();
-    expect(report).toHaveTextContent("Em breve");
+    await user.click(screen.getByRole("button", { name: "Informar um problema" }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onReport).toHaveBeenCalledWith(group, undefined);
+  });
+
+  it("opens the report flow on the no longer full reason from a full group", async () => {
+    const user = userEvent.setup();
+    const group = makeGroup({ status: "full" });
+    const { onReport, onClose } = renderDetail(group);
+
+    await user.click(screen.getByRole("button", { name: "Avisar que não está mais lotado" }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onReport).toHaveBeenCalledWith(group, { reason: "not_full" });
+  });
+
+  it("opens the report flow on a new link from a broken group", async () => {
+    const user = userEvent.setup();
+    const group = makeGroup({ status: "link_broken" });
+    const { onReport, onClose } = renderDetail(group);
+
+    await user.click(screen.getByRole("button", { name: "Enviar novo link" }));
+
+    expect(onClose).toHaveBeenCalledTimes(1);
+    expect(onReport).toHaveBeenCalledWith(group, { reason: "broken_link", linkChoice: "have" });
+  });
+
+  it("keeps the report button available in every status", () => {
+    for (const status of ["active", "full", "link_broken"] as const) {
+      const { unmount } = renderDetail(makeGroup({ status }));
+      expect(screen.getByRole("button", { name: "Informar um problema" })).toBeEnabled();
+      unmount();
+    }
   });
 
   it("shows the not-allowed cursor on every disabled action and no hover or press feedback", () => {
@@ -211,7 +252,7 @@ describe("GroupDetail status variants", () => {
       .getAllByRole("button")
       .filter((button) => button.hasAttribute("disabled"));
 
-    expect(disabled).toHaveLength(3);
+    expect(disabled).toHaveLength(1);
     disabled.forEach((button) => {
       expect(button).toHaveClass("disabled:cursor-not-allowed");
       expect(button).not.toHaveClass("disabled:pointer-events-none");
@@ -246,7 +287,12 @@ describe("GroupDetail status variants", () => {
     expect(joinButton(/Entrar no grupo/)).toBeEnabled();
 
     rerender(
-      <GroupDetail group={makeGroup({ status: "link_broken" })} now={NOW} onClose={vi.fn()} />,
+      <GroupDetail
+        group={makeGroup({ status: "link_broken" })}
+        now={NOW}
+        onClose={vi.fn()}
+        onReport={vi.fn()}
+      />,
     );
 
     expect(joinButton(/Entrar no grupo/)).toBeDisabled();
@@ -331,7 +377,7 @@ describe("GroupDetail join flow", () => {
       "TURNSTILE_FAILED",
       "Não conseguimos confirmar que você é uma pessoa. Recarregue a página e tente de novo.",
     ],
-    ["RATE_LIMITED", "Muitas tentativas seguidas. Espere um minuto e tente de novo."],
+    ["RATE_LIMITED", "Muitas tentativas seguidas. Tente de novo mais tarde."],
     [
       "GROUP_NOT_AVAILABLE",
       "Este grupo não está mais disponível. Atualize a lista para ver o estado atual.",
@@ -407,5 +453,52 @@ describe("GroupDetail join flow", () => {
 
     expect(screen.getByRole("button", { name: "Entrar no grupo" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Tentar de novo" })).not.toBeInTheDocument();
+  });
+});
+
+describe("GroupDetail explanations", () => {
+  it("offers a status and an ownership explanation for a group, and none for Channel", () => {
+    renderDetail(makeGroup({ kind: "group", is_official: true }));
+
+    expect(screen.getByRole("button", { name: "O que significa Ativo" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "O que significa Nosso" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "O que significa Canal" })).not.toBeInTheDocument();
+  });
+
+  it("offers a Channel explanation for channels", async () => {
+    renderDetail(makeGroup({ kind: "channel", status: "active", is_official: false }));
+
+    await userEvent.click(screen.getByRole("button", { name: "O que significa Canal" }));
+
+    expect(screen.getByText(ptBR.tips.channel)).toBeVisible();
+    expect(screen.queryByText(ptBR.tips.status.full)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["full", "Lotado", ptBR.tips.status.full],
+    ["link_broken", "Link quebrado", ptBR.tips.status.link_broken],
+  ] as const)("explains the %s status with its own definition", async (status, term, text) => {
+    renderDetail(makeGroup({ status }));
+
+    await userEvent.click(screen.getByRole("button", { name: `O que significa ${term}` }));
+
+    expect(screen.getByText(text)).toBeVisible();
+  });
+
+  it.each([
+    ["Dialog", true],
+    ["Drawer", false],
+  ])("keeps the %s open while an explanation opens and closes", async (_name, isWide) => {
+    stubViewport(isWide);
+    const { onClose } = renderDetail(makeGroup({ is_official: true }));
+    const trigger = screen.getByRole("button", { name: "O que significa Nosso" });
+
+    await userEvent.click(trigger);
+    expect(screen.getByText(ptBR.tips.ownership.official)).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+
+    expect(screen.queryByText(ptBR.tips.ownership.official)).not.toBeInTheDocument();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(onClose).not.toHaveBeenCalled();
   });
 });
