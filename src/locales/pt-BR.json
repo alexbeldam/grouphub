@@ -261,5 +261,62 @@
     "footnote": "Nada é enviado ao GroupHub neste passo. Você escolhe quem recebe a mensagem.",
     "copied": "Mensagem copiada.",
     "copyFallback": "Texto selecionado. Copie manualmente."
+  },
+  "report": {
+    "title": "Informar um problema",
+    "description": "Conte o que está acontecendo com {{name}}.",
+    "pickerDescription": "Escolha o grupo ou canal sobre o qual quer falar.",
+    "close": "Fechar",
+    "back": "Voltar",
+    "reasonLegend": "Motivo",
+    "reasons": {
+      "broken_link": {
+        "title": "O link não funciona",
+        "description": "O convite expirou ou não abre."
+      },
+      "full": {
+        "title": "O grupo está lotado",
+        "description": "Chegou ao limite de participantes do WhatsApp."
+      },
+      "not_full": {
+        "title": "O grupo não está mais lotado",
+        "description": "Abriu vaga e dá para entrar de novo."
+      },
+      "abusive": {
+        "title": "Spam ou conteúdo abusivo",
+        "description": "Spam, golpe ou conteúdo que quebra as regras."
+      },
+      "admin_takedown": {
+        "title": "Quero remover meu grupo",
+        "description": "Só para quem administra o grupo ou canal."
+      }
+    },
+    "newLinkQuestion": "Você tem o link novo?",
+    "haveNewLink": "Tenho",
+    "dontHaveNewLink": "Não tenho",
+    "newLink": "Novo link ou código do convite",
+    "details": "Detalhes (opcional)",
+    "takedownAdmin": "Sou administrador deste grupo ou canal.",
+    "takedownPhone": "Seu WhatsApp (para confirmar que você é admin)",
+    "takedownReason": "Motivo da remoção",
+    "submit": {
+      "none": "Enviar",
+      "full": "Avisar que está lotado",
+      "not_full": "Avisar que não está lotado",
+      "broken_link_have": "Enviar link novo",
+      "broken_link_dont": "Avisar do link quebrado",
+      "abusive": "Enviar denúncia",
+      "admin_takedown": "Pedir remoção"
+    },
+    "footerPick": "Grupo ou canal",
+    "footerPlaceholder": "Buscar pelo nome",
+    "footerEmpty": "Nenhum grupo encontrado.",
+    "footerUnavailable": "A lista ainda não carregou. Feche e tente de novo em instantes.",
+    "continue": "Continuar",
+    "statusChanged": "O estado do grupo mudou. Escolha o motivo de novo.",
+    "reasonRequired": "Escolha um motivo.",
+    "adminRequired": "Marque a confirmação para enviar o pedido.",
+    "detailsInvalid": "Use de 10 a 300 caracteres, ou deixe em branco.",
+    "takedownReasonInvalid": "Use de 10 a 300 caracteres."
   }
 }

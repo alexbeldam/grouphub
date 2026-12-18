@@ -13,6 +13,8 @@ export { GroupsDataProvider } from "./features/GroupsDataProvider/GroupsDataProv
 export { PageHeader } from "./features/PageHeader/PageHeader";
 export { ResponsiveModal, type ModalParts } from "./features/ResponsiveModal/ResponsiveModal";
 export { RulesCallout } from "./commons/RulesCallout/RulesCallout";
+export { ReportDialog } from "./features/ReportDialog/ReportDialog";
+export { ReportProvider } from "./features/ReportProvider/ReportProvider";
 export { SuggestDialog } from "./features/SuggestDialog/SuggestDialog";
 export { SuggestProvider } from "./features/SuggestProvider/SuggestProvider";
 export { SearchHeader } from "./features/SearchHeader/SearchHeader";
