@@ -68,7 +68,8 @@
   },
   "chip": {
     "new": "Novo",
-    "channel": "Canal"
+    "channel": "Canal",
+    "group": "Grupo"
   },
   "badge": {
     "official": "Nosso",
@@ -117,6 +118,47 @@
       "reports": "Problemas",
       "groups": "Grupos",
       "categories": "Categorias"
+    },
+    "categories": {
+      "count_one": "{{count}} categoria",
+      "count_other": "{{count}} categorias",
+      "groupsBadge_one": "{{count}} grupo",
+      "groupsBadge_other": "{{count}} grupos",
+      "orderHint": "A ordem aqui é a ordem das categorias no diretório público. Use as setas para subir ou descer.",
+      "position": "Posição {{position}}",
+      "moveUp": "Subir {{name}}",
+      "moveDown": "Descer {{name}}",
+      "rename": {
+        "action": "Renomear {{name}}",
+        "label": "Nome da categoria",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "invalid": "Use de 2 a 50 caracteres.",
+        "saved": "Categoria renomeada."
+      },
+      "delete": {
+        "action": "Excluir {{name}}",
+        "inUse": "Em uso por {{usage}}. Não pode ser excluída.",
+        "usageGroups_one": "{{count}} grupo",
+        "usageGroups_other": "{{count}} grupos",
+        "usageSubmissions_one": "{{count}} pedido",
+        "usageSubmissions_other": "{{count}} pedidos",
+        "deleted": "Categoria excluída."
+      },
+      "confirm": {
+        "title": "Excluir categoria?",
+        "body": "A categoria {{name}} será excluída de forma permanente.",
+        "cancel": "Cancelar",
+        "confirm": "Excluir"
+      },
+      "gone": "Esta categoria já foi removida por outra pessoa. A lista foi atualizada.",
+      "goneOk": "OK",
+      "actionFailed": "Não foi possível concluir. A categoria continua como estava. Tente de novo.",
+      "loadError": {
+        "title": "Não foi possível carregar as categorias",
+        "body": "Verifique sua conexão e tente de novo.",
+        "retry": "Tentar de novo"
+      }
     },
     "groups": {
       "new": "Novo grupo ou canal",
@@ -172,6 +214,165 @@
         "cancel": "Cancelar",
         "confirm": "Remover"
       }
+    },
+    "undo": {
+      "action": "Desfazer",
+      "seconds": "{{seconds}}s"
+    },
+    "submissions": {
+      "count_one": "{{count}} pedido pendente",
+      "count_other": "{{count}} pedidos pendentes",
+      "sort": {
+        "oldest": "Mais antigos primeiro",
+        "newest": "Mais recentes primeiro"
+      },
+      "type": {
+        "existing_group": "Grupo existente",
+        "group_idea": "Ideia de grupo"
+      },
+      "newCategory": "Nova categoria: {{name}}",
+      "contact": {
+        "existing_group": "Contato do admin",
+        "group_idea": "Contato",
+        "none": "Sem número informado."
+      },
+      "details": {
+        "show": "Ver detalhes",
+        "description": "Descrição",
+        "noDescription": "Sem descrição",
+        "invite": "Convite",
+        "sentAt": "Enviado em",
+        "testInvite": "Testar o link de convite {{code}} (abre em outra aba)"
+      },
+      "official": {
+        "label": "Nosso",
+        "description": "Criado e moderado pela equipe"
+      },
+      "actions": {
+        "approve": "Aprovar",
+        "discard": "Descartar pedido",
+        "close": "Encerrar ideia"
+      },
+      "approved": "Aprovado.",
+      "discarded": "Pedido descartado.",
+      "closed": "Ideia encerrada.",
+      "confirm": {
+        "cancel": "Cancelar",
+        "discard": {
+          "title": "Descartar este pedido?",
+          "body": "O pedido e o número de WhatsApp dele serão apagados para sempre.",
+          "confirm": "Descartar"
+        },
+        "close": {
+          "title": "Encerrar esta ideia?",
+          "body": "A ideia e o número de WhatsApp dela serão apagados para sempre.",
+          "confirm": "Encerrar"
+        }
+      },
+      "empty": {
+        "title": "Nenhum pedido pendente.",
+        "body": "Quando alguém enviar um grupo ou uma ideia, o pedido aparece aqui."
+      },
+      "loadError": {
+        "title": "Não foi possível carregar a fila",
+        "body": "Verifique sua conexão e tente de novo.",
+        "retry": "Tentar de novo"
+      },
+      "stale": "Os dados podem estar desatualizados. Não foi possível atualizar a fila agora.",
+      "gone": "Este pedido já foi tratado por outra pessoa. A fila foi atualizada.",
+      "goneOk": "OK",
+      "failure": {
+        "generic": "Não foi possível concluir. O item continua na fila. Tente de novo.",
+        "INVITE_CODE_IN_USE": "Este código de convite já está em uso por outro grupo.",
+        "CATEGORY_EXISTS": "Já existe uma categoria com esse nome."
+      }
+    },
+    "reports": {
+      "count": "{{reports}} em {{groups}}",
+      "reportsCount_one": "{{count}} relato",
+      "reportsCount_other": "{{count}} relatos",
+      "groupsCount_one": "{{count}} grupo",
+      "groupsCount_other": "{{count}} grupos",
+      "siblings_one": "{{count}} relato neste grupo",
+      "siblings_other": "{{count}} relatos neste grupo",
+      "reason": {
+        "broken_link": "O link não funciona",
+        "full": "Grupo lotado",
+        "not_full": "Não está mais lotado",
+        "abusive": "Spam ou abuso",
+        "admin_takedown": "Pedido de remoção"
+      },
+      "claim": {
+        "admin": "Declarou ser admin"
+      },
+      "currentInvite": "Código atual",
+      "newInvite": "Novo código de convite",
+      "testInvite": "Testar o link de convite {{code}} (abre em outra aba)",
+      "contact": "Contato",
+      "sentAt": "Enviada em {{date}}",
+      "siblingHint": "Este grupo já foi tratado. Confira se este relato ainda vale ou descarte.",
+      "actions": {
+        "apply_new_link": "Aplicar novo link",
+        "mark_active": "Marcar como ativo",
+        "mark_full": "Marcar como lotado",
+        "mark_broken": "Marcar como link quebrado",
+        "remove_group": "Remover grupo da lista",
+        "remove_channel": "Remover canal da lista",
+        "dismiss_report": "Descartar relato",
+        "dismiss_abuse": "Descartar denúncia"
+      },
+      "note": {
+        "alreadyBroken": "O grupo já está como Link quebrado.",
+        "alreadyFull": "O grupo já está como Lotado.",
+        "alreadyActive": "O grupo já está como Ativo."
+      },
+      "toast": {
+        "apply_new_link": "Novo link aplicado.",
+        "mark_active": "Marcado como ativo.",
+        "mark_full": "Marcado como lotado.",
+        "mark_broken": "Marcado como link quebrado.",
+        "removed": "Grupo removido da lista.",
+        "dismissed": "Relato descartado."
+      },
+      "confirm": {
+        "cancel": "Cancelar",
+        "remove": {
+          "title": "Remover este grupo da lista pública?",
+          "body": "Você poderá reativá-lo depois. O relato e o número de WhatsApp dele serão apagados para sempre.",
+          "confirm": "Remover"
+        },
+        "dismiss_report": {
+          "title": "Descartar este relato?",
+          "body": "O relato e o número de WhatsApp dele serão apagados para sempre.",
+          "confirm": "Descartar"
+        },
+        "dismiss_abuse": {
+          "title": "Descartar esta denúncia?",
+          "body": "A denúncia e o número de WhatsApp dela serão apagados para sempre.",
+          "confirm": "Descartar"
+        }
+      },
+      "empty": {
+        "title": "Nenhum problema pendente.",
+        "body": "Links quebrados, grupos lotados, abusos e pedidos de remoção aparecem aqui."
+      },
+      "loadError": {
+        "title": "Não foi possível carregar a fila",
+        "body": "Verifique sua conexão e tente de novo.",
+        "retry": "Tentar de novo"
+      },
+      "stale": "Os dados podem estar desatualizados. Não foi possível atualizar a fila agora.",
+      "gone": "Este relato já foi tratado por outra pessoa. A fila foi atualizada.",
+      "goneOk": "OK",
+      "failure": {
+        "generic": "Não foi possível concluir. O relato continua na fila. Tente de novo.",
+        "GROUP_NOT_AVAILABLE": "Este grupo já foi removido da lista. Descarte o relato."
+      }
+    },
+    "contact": {
+      "openChat": "Abrir conversa",
+      "tryWithoutNine": "Tentar sem o 9",
+      "consented": "Aceitou ser contatado(a) neste número."
     }
   },
   "search": {
