@@ -13,6 +13,8 @@ export { GroupsDataProvider } from "./features/GroupsDataProvider/GroupsDataProv
 export { PageHeader } from "./features/PageHeader/PageHeader";
 export { ResponsiveModal, type ModalParts } from "./features/ResponsiveModal/ResponsiveModal";
 export { RulesCallout } from "./commons/RulesCallout/RulesCallout";
+export { SuggestDialog } from "./features/SuggestDialog/SuggestDialog";
+export { SuggestProvider } from "./features/SuggestProvider/SuggestProvider";
 export { SearchHeader } from "./features/SearchHeader/SearchHeader";
 export { ThemeToggle } from "./features/ThemeToggle/ThemeToggle";
 export { CategoryCombobox } from "./commons/CategoryCombobox/CategoryCombobox";

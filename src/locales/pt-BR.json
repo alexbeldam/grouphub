@@ -55,7 +55,6 @@
     "about": "Sobre e regras",
     "suggest": "Sugerir um grupo",
     "request": "Pedir atualização ou remoção",
-    "comingSoon": "Em breve",
     "disclaimer": "Projeto independente de estudantes, sem vínculo com a UFMG.",
     "credit": "Feito por <author>Alex Souza</author> · Código aberto no <repo>GitHub</repo>: dê uma estrela ou ajude a melhorar."
   },
@@ -197,5 +196,70 @@
     "consentRequired": "Marque o consentimento para enviar o número.",
     "landline": "Este número parece ser de telefone fixo. Informe o celular que tem WhatsApp, com o 9 (ex.: 31 9XXXX-XXXX).",
     "missingNinth": "Falta o 9 no início do número do celular. Confira o número e tente de novo."
+  },
+  "suggest": {
+    "back": "Voltar",
+    "close": "Fechar",
+    "falseReports": "Denúncias e envios falsos ou automáticos são ignorados e limitados.",
+    "admin": {
+      "notice": "Para manter a lista confiável, o envio é feito por quem administra. Não é o admin? Volte e escolha “Sou membro”.",
+      "phoneLabel": "Seu WhatsApp (contato do admin)",
+      "declaration_group": "Declaro que sou administrador deste grupo, que concordo que ele seja listado no GroupHub e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
+      "declaration_channel": "Declaro que sou administrador deste canal, que concordo que ele seja listado no GroupHub e que ele segue as regras da comunidade (sem spam, ódio, conteúdo adulto ou violência).",
+      "declarationRequired": "Marque a declaração para enviar.",
+      "submit": "Enviar para análise"
+    },
+    "idea": {
+      "phoneHint": "Sem número a ideia é aceita, mas a equipe não consegue avisar você.",
+      "submit": "Enviar ideia"
+    },
+    "steps": {
+      "choose": {
+        "title": "Sugerir um grupo",
+        "description": "Quem é você neste pedido?"
+      },
+      "admin": {
+        "title": "Sou admin"
+      },
+      "member": {
+        "title": "Avise o admin",
+        "description": "Quem lista o grupo ou canal é o admin. Já deixamos a mensagem pronta para você enviar."
+      },
+      "idea": {
+        "title": "Tenho uma ideia",
+        "description": "Sugira um grupo que ainda não existe. Só grupos, canais não entram como ideia."
+      },
+      "thanks": {
+        "title": "Sugerir um grupo"
+      }
+    },
+    "cards": {
+      "admin": {
+        "title": "Sou admin de um grupo ou canal",
+        "description": "Envie o seu grupo ou canal para a lista."
+      },
+      "member": {
+        "title": "Sou membro do grupo",
+        "description": "A gente te ajuda a avisar o admin."
+      },
+      "idea": {
+        "title": "Tenho uma ideia de grupo",
+        "description": "Sugira um grupo que ainda não existe."
+      }
+    },
+    "rules": {
+      "onlyWhatsapp": "Só grupos e canais de WhatsApp.",
+      "help": "Participa ou administra um grupo ou canal? Escolha acima como quer ajudar.",
+      "checkExisting": "Veja a lista antes de enviar. Só envie um segundo grupo igual se o listado estiver lotado."
+    }
+  },
+  "member": {
+    "message": "Oi! Sabia que dá para listar o nosso grupo no GroupHub, o diretório de grupos e canais de WhatsApp da UFMG feito por estudantes? Só o admin consegue enviar. Acesse {{url}}, toque em Sugerir um grupo e escolha Sou admin. É grátis e leva um minuto.",
+    "messageLabel": "Mensagem para o admin",
+    "copy": "Copiar mensagem",
+    "share": "Compartilhar no WhatsApp",
+    "footnote": "Nada é enviado ao GroupHub neste passo. Você escolhe quem recebe a mensagem.",
+    "copied": "Mensagem copiada.",
+    "copyFallback": "Texto selecionado. Copie manualmente."
   }
 }
